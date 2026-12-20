@@ -1,9 +1,18 @@
 {
+  "id": "./",
   "name": "Drone Academy",
   "short_name": "Drone Academy",
+  "description": "Manuale didattico per piloti di droni multirotore: manovre cinematiche e comandi Mode 2.",
+  "lang": "it-IT",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1220",
-  "theme_color": "#101827",
-  "description": "50 manovre per piloti di droni con comandi Mode 2 e video dimostrativi"
+  "orientation": "any",
+  "background_color": "#101820",
+  "theme_color": "#101820",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
 }
