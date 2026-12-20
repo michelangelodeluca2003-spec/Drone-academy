@@ -1,0 +1,9 @@
+{
+  "name": "Drone Academy",
+  "short_name": "Drone Academy",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "description": "50 manovre per piloti di droni con comandi Mode 2 e video dimostrativi"
+}

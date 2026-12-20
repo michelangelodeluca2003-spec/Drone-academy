@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><meta name="description" content="Accademia per piloti di droni: manovre, comandi Mode 2 e video dimostrativi">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Drone Academy</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#151f30;--muted:#a9b6c8;--accent:#69d5c3;--line:#28364a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f3f6fb;font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:24px 18px 18px;background:linear-gradient(145deg,#172b43,#101827);border-bottom:1px solid var(--line)}
+h1{font-size:25px;margin:0 0 7px}p{line-height:1.45}.sub{color:var(--muted);margin:0}
+main{max-width:760px;margin:auto;padding:16px}.tools{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+input,select,button{font:inherit;border-radius:12px;border:1px solid var(--line);padding:12px;background:var(--panel);color:#fff}
+input{width:100%;grid-column:1/-1}.count{color:var(--muted);font-size:13px;margin:12px 2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0}
+.card h2{font-size:18px;margin:0 0 5px}.meta{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.07em}
+.card p{margin:8px 0;color:#d9e2ef}.cmd{background:#0b1422;border-radius:10px;padding:10px;margin:10px 0;font-weight:650}
+small,.muted{color:var(--muted)}.detail{display:none;border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.card.open .detail{display:block}.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+button{cursor:pointer}button.primary{background:var(--accent);color:#06151a;border:0;font-weight:700}
+.star{font-size:20px;padding:4px 10px}.stick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stick div{background:#0b1422;border-radius:10px;padding:10px;text-align:center}.arrow{font-size:22px;color:var(--accent);font-weight:800}
+a{color:var(--accent);font-weight:650} footer{padding:20px;color:var(--muted);font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<header><h1>🚁 Drone Academy</h1><p class="sub">50 manovre e movimenti · Droni multirotore · Radiocomando Mode 2</p></header>
+<main>
+<section class="card">
+<h2>🎮 Comandi Mode 2 – schema rapido</h2>
+<div class="stick">
+<div><b>STICK SINISTRO</b><br><span class="arrow">↑ ↓</span><br><small>Su = salita · Giù = discesa</small><br><span class="arrow">← →</span><br><small>Yaw: ruota a sinistra/destra</small></div>
+<div><b>STICK DESTRO</b><br><span class="arrow">↑ ↓</span><br><small>Avanti · Indietro</small><br><span class="arrow">← →</span><br><small>Trasla a sinistra/destra</small></div>
+</div>
+<p class="muted">La rotella del gimbal, se presente, inclina la camera. Questa mappa vale per la configurazione Mode 2 standard: controlla sempre le impostazioni del tuo radiocomando.</p>
+<p><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=drone+controller+mode+2+sticks+explained">▶ Video: imparare i comandi Mode 2</a></p>
+</section>
+<section class="card">
+<h2>🎬 Video dimostrativi</h2>
+<p>Ogni manovra include un collegamento a una ricerca YouTube dedicata, così puoi vedere esempi pratici e confrontare più piloti e modelli di drone.</p>
+<p><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=cinematic+drone+movements+tutorial+beginner">▶ Video: movimenti cinematici per principianti</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=drone+orbit+reveal+parallax+helix+tutorial">▶ Video: orbit, reveal, parallasse e helix</a></p>
+</section>
+<div class="tools">
+<input id="search" placeholder="Cerca un movimento…">
+<select id="level"><option value="Tutti">Tutti i livelli</option><option>Principiante</option><option>Intermedio</option><option>Avanzato</option></select>
+<select id="category"><option value="Tutte">Tutte le categorie</option><option>Lineari</option><option>Verticali</option><option>Orbit e curve</option><option>Tracking e parallasse</option><option>Combinati</option></select>
+</div>
+<div class="row"><div class="count" id="count"></div><button id="favs">☆ Solo preferiti</button></div>
+<div id="list"></div>
+<footer>Manuale didattico generico per droni multirotore. I comandi presuppongono Mode 2 standard; gimbal, velocità e risposta variano in base al modello. Prova solo in area consentita, libera e sicura, mantenendo VLOS e rispettando le regole applicabili. Non usare queste schede come autorizzazione al volo.</footer>
+</main>
+<script>
+const data = [
+["Push In","Lineari","Principiante","Avanza lentamente verso il soggetto.","Stick destro ↑","Avvicinamento pulito; mantieni quota e inquadratura."],
+["Pull Out","Lineari","Principiante","Allontanati dal soggetto mantenendo l'orientamento.","Stick destro ↓","Il soggetto si rimpicciolisce e rivela il contesto."],
+["Truck Left","Lineari","Principiante","Trasla lateralmente a sinistra senza ruotare il drone.","Stick destro ←","Scorrimento laterale con prospettiva stabile."],
+["Truck Right","Lineari","Principiante","Trasla lateralmente a destra senza ruotare il drone.","Stick destro →","Versione speculare del Truck Left."],
+["Pan Left","Lineari","Principiante","Ruota lentamente sul posto verso sinistra.","Stick sinistro ←","Panoramica orizzontale."],
+["Pan Right","Lineari","Principiante","Ruota lentamente sul posto verso destra.","Stick sinistro →","Panoramica orizzontale."],
+["Pedestal Up","Verticali","Principiante","Sali verticalmente senza avanzare.","Stick sinistro ↑","Il punto di vista si alza mantenendo la posizione."],
+["Pedestal Down","Verticali","Principiante","Scendi verticalmente con ampio margine dal terreno.","Stick sinistro ↓","Discesa controllata."],
+["Forward Reveal","Lineari","Principiante","Avanza mentre inclini gradualmente il gimbal verso l'alto.","Destro ↑ + rotella gimbal verso l'alto","Rivela l'orizzonte oltre un primo piano."],
+["Reverse Reveal","Lineari","Principiante","Arretra mentre inclini gradualmente il gimbal verso l'alto.","Destro ↓ + rotella gimbal verso l'alto","Allarga la scena e mostra il paesaggio."],
+["Dronie manuale","Combinati","Intermedio","Arretra e sali gradualmente, senza perdere il soggetto.","Destro ↓ + sinistro ↑","Allontanamento e salita insieme; regola il gimbal per mantenere il soggetto."],
+["Crane Up","Combinati","Intermedio","Avanza e sali in modo uniforme.","Destro ↑ + sinistro ↑","Movimento diagonale ascendente."],
+["Reverse Crane","Combinati","Intermedio","Arretra e scendi con gradualità.","Destro ↓ + sinistro ↓","Movimento diagonale discendente."],
+["Top-Down Rise","Verticali","Intermedio","Con gimbal rivolto verso il basso, sali verticalmente.","Sinistro ↑ + gimbal a -90°","La scena dall'alto si amplia."],
+["Top-Down Descent","Verticali","Intermedio","Con gimbal rivolto verso il basso, scendi solo in zona libera e verificata.","Sinistro ↓ + gimbal a -90°","Avvicinamento verticale al terreno: richiede particolare cautela."],
+["Diagonal Push","Lineari","Principiante","Avanza e trasla a destra contemporaneamente.","Destro ↑ + →","Avvicinamento diagonale."],
+["Diagonal Pull","Lineari","Principiante","Arretra e trasla a sinistra contemporaneamente.","Destro ↓ + ←","Allontanamento diagonale."],
+["Side Tracking","Tracking e parallasse","Intermedio","Segui un soggetto lateralmente mantenendo distanza e velocità costanti.","Stick destro ← oppure →","Ripresa laterale; usa soggetti e spazi sicuri."],
+["Forward Tracking","Tracking e parallasse","Intermedio","Segui un soggetto da dietro, senza avvicinarti troppo.","Stick destro ↑","Inseguimento frontale del percorso."],
+["Backward Tracking","Tracking e parallasse","Intermedio","Arretra davanti a un soggetto mantenendo distanza di sicurezza.","Stick destro ↓","Il soggetto resta nell'inquadratura; attenzione agli ostacoli dietro."],
+["Orbit lento","Orbit e curve","Intermedio","Descrivi un cerchio attorno a un soggetto, correggendo continuamente la direzione.","Destro ←/→ + yaw sinistro in senso opposto","Per un'orbita regolare serve coordinare traslazione e imbardata."],
+["Orbit clockwise","Orbit e curve","Intermedio","Esegui una curva circolare mantenendo il soggetto inquadrato.","Traslazione laterale + yaw coordinato","Il verso dipende dal lato di passaggio e dall'orientamento del drone."],
+["Orbit counterclockwise","Orbit e curve","Intermedio","Come l'orbita precedente, ma nel verso opposto.","Traslazione laterale + yaw coordinato","Mantieni raggio e velocità costanti."],
+["Wide Arc","Orbit e curve","Intermedio","Disegna un arco ampio davanti o attorno al soggetto.","Stick destro diagonale + yaw graduale","Curva cinematografica ampia, non un cerchio stretto."],
+["Helix Up","Orbit e curve","Avanzato","Combina un'orbita ampia con una salita progressiva.","Stick sinistro ↑ + yaw + traslazione laterale","Spirale ascendente; richiede spazio libero in tutte le direzioni."],
+["Helix Down","Orbit e curve","Avanzato","Combina un'orbita ampia con una discesa progressiva.","Stick sinistro ↓ + yaw + traslazione laterale","Spirale discendente; evitare vicino a ostacoli."],
+["Parallax Left","Tracking e parallasse","Intermedio","Scorri a sinistra davanti a un elemento in primo piano.","Destro ←; yaw leggero solo se necessario","Il primo piano scorre più velocemente dello sfondo."],
+["Parallax Right","Tracking e parallasse","Intermedio","Scorri a destra davanti a un elemento in primo piano.","Destro →; yaw leggero solo se necessario","Crea profondità tra primo piano e sfondo."],
+["Reveal dietro un elemento","Tracking e parallasse","Intermedio","Trasla lateralmente per far comparire il soggetto da dietro un elemento, mantenendo distanza.","Destro ← oppure →","Non volare vicino o dietro ostacoli non visibili."],
+["Forward Pan","Combinati","Intermedio","Avanza e ruota lentamente sul proprio asse.","Destro ↑ + yaw graduale","Movimento combinato da eseguire lentamente."],
+["Reverse Pan","Combinati","Intermedio","Arretra e ruota lentamente sul proprio asse.","Destro ↓ + yaw graduale","Controlla lo spazio retrostante prima di iniziare."],
+["Rising Curve","Combinati","Avanzato","Avanza, sali e disegna una curva ampia.","Destro ↑ + sinistro ↑ + yaw coordinato","Una curva ascendente e fluida."],
+["Descending Curve","Combinati","Avanzato","Avanza e scendi mentre percorri una curva ampia.","Destro ↑ + sinistro ↓ + yaw coordinato","Richiede quota e spazio adeguati."],
+["Orbit + Rise","Orbit e curve","Avanzato","Mantieni un'orbita ampia mentre guadagni quota.","Traslazione laterale + yaw + sinistro ↑","Orbita ascendente; varia un solo parametro alla volta."],
+["Orbit + Drop","Orbit e curve","Avanzato","Mantieni un'orbita ampia mentre perdi quota.","Traslazione laterale + yaw + sinistro ↓","Orbita discendente con attenzione al terreno."],
+["Push + Tilt Down","Combinati","Intermedio","Avanza mentre inclini il gimbal verso il basso.","Destro ↑ + rotella gimbal verso il basso","Mostra progressivamente il terreno."],
+["Pull + Tilt Down","Combinati","Intermedio","Arretra mentre inclini il gimbal verso il basso.","Destro ↓ + rotella gimbal verso il basso","Allontanamento con vista più verticale."],
+["Crab Left","Tracking e parallasse","Intermedio","Trasla a sinistra mantenendo il muso orientato verso il soggetto con yaw di correzione.","Destro ← + yaw a destra, quanto basta","Movimento laterale con soggetto mantenuto in quadro."],
+["Crab Right","Tracking e parallasse","Intermedio","Trasla a destra mantenendo il muso orientato verso il soggetto.","Destro → + yaw a sinistra, quanto basta","Versione speculare del Crab Left."],
+["Gimbal Reveal Up","Combinati","Principiante","Da un'inquadratura bassa, inclina lentamente il gimbal verso l'orizzonte.","Rotella gimbal verso l'alto","Rivelazione ottenuta solo con la camera."],
+["Gimbal Reveal Down","Combinati","Principiante","Dall'orizzonte, inclina lentamente il gimbal verso il basso.","Rotella gimbal verso il basso","Rivelazione del terreno."],
+["Yo-Yo","Combinati","Avanzato","Avanza mantenendo velocità costante e varia dolcemente la quota in una singola salita o discesa.","Destro ↑ + sinistro ↑ oppure ↓","Evita oscillazioni ripetute brusche."],
+["Diagonal Rise","Combinati","Intermedio","Avanza in diagonale e sali leggermente.","Destro ↑ + →; sinistro ↑","Traiettoria diagonale ascendente."],
+["Diagonal Descent","Combinati","Intermedio","Arretra in diagonale e scendi lentamente.","Destro ↓ + ←; sinistro ↓","Traiettoria diagonale discendente."],
+["Orbit Gimbal Reveal","Orbit e curve","Avanzato","Esegui un'orbita ampia mentre inclini gradualmente il gimbal verso l'alto.","Traslazione laterale + yaw coordinato + gimbal su","Combina movimento e inquadratura; prova prima separatamente."],
+["Top-Down Slide","Tracking e parallasse","Intermedio","Con gimbal a -90°, trasla lateralmente sopra un'area libera.","Destro ← oppure →","Scorrimento dall'alto, senza sorvolare persone."],
+["Top-Down Push","Tracking e parallasse","Intermedio","Con gimbal a -90°, avanza sopra una zona libera.","Destro ↑ + gimbal a -90°","La scena scorre sotto il drone."],
+["Slow Yaw Reveal","Lineari","Principiante","Ruota lentamente per passare da un soggetto al panorama.","Stick sinistro ← oppure →","Rivelazione panoramica controllata."],
+["Pull-Up Reveal","Combinati","Intermedio","Arretra e sali, inclinando il gimbal per aprire la scena.","Destro ↓ + sinistro ↑ + gimbal graduale","Grande apertura del paesaggio."],
+["Lateral Rise","Combinati","Intermedio","Trasla lateralmente e sali in modo uniforme.","Destro ← oppure → + sinistro ↑","Scorrimento laterale ascendente."],
+["Lateral Descent","Combinati","Intermedio","Trasla lateralmente e scendi lentamente.","Destro ← oppure → + sinistro ↓","Scorrimento laterale discendente."],
+["Epic Final Reveal","Combinati","Avanzato","Allontanati e guadagna quota mentre inclini il gimbal per mostrare il panorama.","Destro ↓ + sinistro ↑ + gimbal regolato dolcemente","Chiusura ampia; controlla continuamente spazio e quota."]
+];
+const list=document.querySelector('#list'), search=document.querySelector('#search'), level=document.querySelector('#level'), category=document.querySelector('#category');
+let onlyFav=false; const favs=new Set(JSON.parse(localStorage.getItem('dca-favs')||'[]'));
+function render(){let q=search.value.toLowerCase(), filtered=data.map((d,i)=>({...{d,i}})).filter(x=>(x.d[0].toLowerCase().includes(q)||x.d[4].toLowerCase().includes(q))&&(level.value==='Tutti'||x.d[2]===level.value)&&(category.value==='Tutte'||x.d[1]===category.value)&&(!onlyFav||favs.has(x.i)));
+document.querySelector('#count').textContent=filtered.length+' movimenti mostrati · '+favs.size+' preferiti';
+list.innerHTML=filtered.map(({d,i})=>`<article class="card" data-i="${i}"><div class="row"><div><div class="meta">${d[1]} · ${d[2]}</div><h2>${String(i+1).padStart(2,'0')}. ${d[0]}</h2></div><button class="star" aria-label="Preferito">${favs.has(i)?'★':'☆'}</button></div><p>${d[3]}</p><div class="cmd">${d[4]}</div><button class="more">Dettagli e risultato ▾</button><div class="detail"><p><b>Come appare:</b> ${d[5]}</p><p><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent('drone '+d[0]+' movement tutorial') }">▶ Guarda video dimostrativi di ${d[0]}</a></p><div class="stick"><div>STICK SINISTRO<br><span class="arrow">↑ ↓ ← →</span><br><small>Quota e rotazione</small></div><div>STICK DESTRO<br><span class="arrow">↑ ↓ ← →</span><br><small>Avanti, indietro e laterale</small></div></div><p class="muted">Suggerimento: inizia con input piccoli e costanti; prova prima ogni asse separatamente.</p></div></article>`).join('');
+list.querySelectorAll('.star').forEach(b=>b.onclick=()=>{let i=+b.closest('.card').dataset.i;favs.has(i)?favs.delete(i):favs.add(i);localStorage.setItem('dca-favs',JSON.stringify([...favs]));render()});
+list.querySelectorAll('.more').forEach(b=>b.onclick=()=>b.closest('.card').classList.toggle('open'));
+}
+[search,level,category].forEach(e=>e.addEventListener('input',render));document.querySelector('#favs').onclick=()=>{onlyFav=!onlyFav;document.querySelector('#favs').textContent=onlyFav?'★ Mostra tutti':'☆ Solo preferiti';render()};render();
+if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+</script></body></html>
