@@ -73,10 +73,10 @@ a.btn{background:var(--panel2);border:1px solid var(--line);text-decoration:none
 
 <section class="card">
 <h2>🎬 Video dimostrativi e uso offline</h2>
-<p>Ogni manovra ha un <b>video dimostrativo MP4</b> generato dalla sua simulazione: puoi guardarlo nella scheda, scaricarlo sul telefono oppure salvarlo nella memoria dell’app per consultarlo senza connessione.</p>
+<p>Ogni manovra ha un <b>video dimostrativo MP4</b> della simulazione e una <b>ripresa reale</b> del risultato finale (stock gratuito Pexels o fotorealistica generata): puoi guardarlo nella scheda, scaricarlo sul telefono oppure salvarlo nella memoria dell’app per consultarlo senza connessione.</p>
 <p class="muted">Le simulazioni 3D e le istruzioni funzionano offline dopo la prima apertura del sito. I video vengono salvati offline solo quando tocchi “Salva offline”, così non occupiamo spazio senza il tuo permesso.</p>
 <div class="videobtns">
-<button id="downloadall" class="gold">⬇ Salva tutti i 50 video offline (3,1 MB)</button>
+<button id="downloadall" class="gold">⬇ Salva tutti i video e le riprese reali offline (10,9 MB)</button>
 <button id="checkoffline">Controlla video salvati</button>
 </div>
 <p id="offlinestatus" class="muted" aria-live="polite"></p>
@@ -113,8 +113,38 @@ function updateProgress(){document.querySelector('#progresstext').textContent=do
 function net(){document.querySelector('#netstatus').textContent=navigator.onLine?'🌐 Online':'📴 Offline: simulazioni disponibili'}
 addEventListener('online',net);addEventListener('offline',net);net();updateProgress();
 
+const REAL_CREDITS={
+ 'videos/real-generato-orbit.mp4':'Ripresa fotorealistica generata con IA da un soggetto reale (castello)',
+ 'videos/real-orbit-castello.mp4':'Ripresa reale: K, via Pexels (licenza libera)',
+ 'videos/real-castello.mp4':'Ripresa reale: Marek Ondrásky, via Pexels (licenza libera)',
+ 'videos/real-castello-citta.mp4':'Ripresa reale: Arnis Rascal, via Pexels (licenza libera)',
+ 'videos/real-palazzo.mp4':'Ripresa reale: Egor Kunovsky, via Pexels (licenza libera)',
+ 'videos/real-topdown-costa.mp4':'Ripresa reale: Ahmet Kurt, via Pexels (licenza libera)',
+ 'videos/real-topdown-foresta.mp4':'Ripresa reale: Dimitar Germanov, via Pexels (licenza libera)',
+ 'videos/real-tracking-auto.mp4':'Ripresa reale: Zlatin Georgiev, via Pexels (licenza libera)',
+ 'videos/real-tracking-furgone.mp4':'Ripresa reale: K, via Pexels (licenza libera)',
+ 'videos/real-montagne.mp4':'Ripresa reale: Yaroslav Shuraev, via Pexels (licenza libera)',
+ 'videos/real-foresta.mp4':'Ripresa reale: Taryn Elliott, via Pexels (licenza libera)',
+ 'videos/real-campanile.mp4':'Ripresa reale: K, via Pexels (licenza libera)'};
+function realFor(d){
+ const m=d.motion;
+ if(['orbit','orbitCW','orbitCCW','orbitRise','orbitDrop','orbitGimbal'].includes(m))return'videos/real-generato-orbit.mp4';
+ if(['helixUp','helixDown','wideArc','pull','diagPull','pullTilt','dronie','epic'].includes(m))return'videos/real-orbit-castello.mp4';
+ if(['push','diagPush','pushTilt'].includes(m))return'videos/real-castello.mp4';
+ if(['truckL','truckR','crabL','crabR','parallaxL','parallaxR','diagDesc','lateralDesc','descendingCurve'].includes(m))return'videos/real-palazzo.mp4';
+ if(['panL','panR','yawReveal','fwdPan','revPan'].includes(m))return'videos/real-montagne.mp4';
+ if(['up','down','craneUp','craneDown','gimbalUp','gimbalDown'].includes(m))return'videos/real-campanile.mp4';
+ if(['revealF','revealR','revealSide'].includes(m))return'videos/real-foresta.mp4';
+ if(['topRise','topDesc'].includes(m))return'videos/real-topdown-costa.mp4';
+ if(['topSlide','topPush'].includes(m))return'videos/real-topdown-foresta.mp4';
+ if(['diagRise','lateralRise','risingCurve'].includes(m))return'videos/real-castello-citta.mp4';
+ if(m==='sideTrack')return'videos/real-tracking-auto.mp4';
+ if(['fwdTrack','backTrack'].includes(m))return'videos/real-tracking-furgone.mp4';
+ return'videos/real-castello.mp4';
+}
+
 function cardHTML(d,i){
- const yt='https://www.youtube.com/results?search_query='+encodeURIComponent('drone '+d.n+' movement tutorial');
+ const yt='https://www.youtube.com/results?search_query='+encodeURIComponent('drone '+d.n+' movement tutorial');const real=realFor(d);
  return `<article class="card" data-i="${i}">
  <div class="row"><div><div class="meta">${esc(d.c)} · ${esc(d.l)}</div><h2>${String(i+1).padStart(2,'0')}. ${esc(d.n)}</h2></div>
  <button class="star" aria-label="Preferito">${favs.has(i)?'★':'☆'}</button></div>
@@ -146,6 +176,14 @@ function cardHTML(d,i){
    <a class="btn" target="_blank" rel="noopener" href="${yt}">▶ Altri esempi su YouTube</a>
   </div>
   <p class="muted videostatus" aria-live="polite"></p>
+  <h3>🎬 Ripresa reale: risultato finale</h3>
+  <video class="real" controls playsinline preload="none" data-src="${real}"></video>
+  <div class="videobtns">
+   <button class="loadreal primary">▶ Guarda la ripresa reale</button>
+   <a class="btn" href="${real}" download>⬇ Scarica ripresa</a>
+   <button class="savereal">📴 Salva ripresa offline</button>
+  </div>
+  <p class="muted">${REAL_CREDITS[real]}. Esempio reale per questo tipo di movimento; la simulazione 3D sopra mostra la manovra esatta.</p>
   <label class="donebox"><input type="checkbox" class="done" ${done.has(i)?'checked':''}> Ho provato e completato questa manovra</label>
  </div></article>`;
 }
@@ -185,7 +223,13 @@ function bindCard(card){
    }catch(err){status.textContent='Non sono riuscito a salvarlo offline. Controlla la connessione e riprova.'}
    b.disabled=false;
  };
+ const realVideo=card.querySelector('video.real'),realPath=realFor(d);
+ card.querySelector('.loadreal').onclick=async()=>{if(!realVideo.src)realVideo.src=realPath;try{await realVideo.play()}catch(e){status.textContent='Tocca il pulsante Play sulla ripresa reale.'}};
+ card.querySelector('.savereal').onclick=async e=>{const b=e.currentTarget;b.disabled=true;status.textContent='Salvataggio della ripresa reale offline…';
+  try{const cache=await caches.open(VIDEO_CACHE);await cache.add(realPath);status.textContent='✓ Ripresa reale salvata: la trovi anche senza connessione.'}
+  catch(err){status.textContent='Salvataggio non riuscito: controlla la connessione e riprova.'}b.disabled=false};
 }
+
 async function refreshOfflineBadges(){
  if(!('caches' in window))return;
  try{const cache=await caches.open(VIDEO_CACHE);
@@ -206,8 +250,8 @@ document.querySelector('#downloadall').onclick=async e=>{
  const b=e.currentTarget,el=document.querySelector('#offlinestatus');b.disabled=true;
  try{
   const cache=await caches.open(VIDEO_CACHE);let n=0;
-  for(const d of DATA){if(!(await cache.match(d.video)))await cache.add(d.video);n++;el.textContent='Salvataggio video offline: '+n+'/50…'}
-  el.textContent='✓ Fatto: tutti i 50 video sono consultabili offline.';refreshOfflineBadges();
+  const all=[...DATA.map(d=>d.video),...new Set(DATA.map(d=>realFor(d)))];for(const v of all){if(!(await cache.match(v)))await cache.add(v);n++;el.textContent='Salvataggio video e riprese reali offline: '+n+'/'+all.length+'…'}
+  el.textContent='✓ Fatto: tutti i 50 video e le riprese reali sono consultabili offline.';refreshOfflineBadges();
  }catch(err){el.textContent='Download interrotto: controlla connessione e spazio libero, poi riprova. I video già salvati restano disponibili.'}
  b.disabled=false;
 };
