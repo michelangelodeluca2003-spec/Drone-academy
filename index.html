@@ -165,7 +165,7 @@ const REAL_CREDITS={
  'videos/real-montagne.mp4':'Ripresa reale: Yaroslav Shuraev, via Pexels (licenza libera)',
  'videos/real-foresta.mp4':'Ripresa reale: Taryn Elliott, via Pexels (licenza libera)',
  'videos/real-campanile.mp4':'Ripresa reale: K, via Pexels (licenza libera)'};
-function realFor(d){if(d.motion==='truckL')return 'videos/real-ai-truck-left.mp4';if(d.motion==='truckR')return 'videos/real-ai-truck-right.mp4';
+function realFor(d){const AI1=["push", "pull", "panL", "panR", "up", "down", "revealF", "revealR", "dronie", "craneUp", "craneDown", "diagPush", "diagPull", "parallaxL", "parallaxR", "revealSide", "fwdPan", "revPan", "pushTilt", "pullTilt", "crabL", "crabR", "gimbalUp", "gimbalDown", "diagRise", "diagDesc", "yawReveal", "lateralRise", "lateralDesc", "epic", "risingCurve", "descCurve"];if(AI1.includes(d.motion))return 'videos/real-ai-'+d.motion+'.mp4';if(d.motion==='truckL')return 'videos/real-ai-truck-left.mp4';if(d.motion==='truckR')return 'videos/real-ai-truck-right.mp4';
  const M={
  push:'push',diagPush:'push',pushTilt:'push',
  pull:'pull',diagPull:'pull',pullTilt:'pull',
