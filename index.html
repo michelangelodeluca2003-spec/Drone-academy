@@ -203,12 +203,10 @@ function cardHTML(d,i){
     <select class="speed" aria-label="Velocità"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option></select>
     <button class="view">👁 Terza persona ⇄</button>
    </div></div>
-  <div class="realbox"><h3 style="margin:4px 0">🎬 Video reale · dal minuto ${d.realMinute} · corrispondenza ${d.realScore}</h3>
-   <button class="loadyt primary">▶ Video YouTube: 6 secondi del movimento</button>
-   <div class="realframe"></div>
-   <video class="real" controls playsinline loop preload="none" aria-label="Ripresa reale offline ${esc(d.n)}"></video>
-   <div class="videobtns"><button class="loadreal">▶ Ripresa reale offline</button><button class="savereal">⬇ Salva offline</button></div>
-   <p class="muted">Solo 6 secondi dal minuto indicato, in ripetizione. Video originale su YouTube: serve la connessione. Confrontalo con la simulazione 3D e i joystick Mode 2 qui sotto.</p></div>
+  <div class="realbox"><h3 style="margin:4px 0">🎬 Video reale AI · movimento esatto della simulazione</h3>
+         <video class="real" controls playsinline loop preload="none" aria-label="Ripresa reale offline ${esc(d.n)}"></video>
+   <div class="videobtns"><button class="loadreal">▶ Guarda il video AI</button><button class="savereal">⬇ Salva offline</button></div>
+   <p class="muted">Video generato con IA sullo stesso castello: esegue solo questo movimento, circa 6 secondi in ripetizione. Salvalo offline per vederlo senza connessione. Confrontalo con la simulazione 3D e i joystick Mode 2 qui sotto.</p></div>
   <div class="joygrid">
    <div class="joy"><b>STICK SINISTRO · MODE 2</b><div class="pad"><div class="knob knobL"></div></div><div class="vals valsL">Quota · Yaw</div></div>
    <div class="joy"><b>STICK DESTRO · MODE 2</b><div class="pad"><div class="knob knobR"></div></div><div class="vals valsR">Avanti/indietro · Laterale</div></div>
@@ -277,11 +275,10 @@ function bindCard(card){
    }catch(err){status.textContent='Non sono riuscito a salvarlo offline. Controlla la connessione e riprova.'}
    b.disabled=false;
  };
- const loadReal=card.querySelector('.loadyt');
- if(loadReal)loadReal.onclick=()=>{card.querySelector('.realframe').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+d.realYt+'?start='+d.realStart+'&end='+(d.realStart+6)+'&autoplay=1&rel=0&loop=1&playlist='+d.realYt+'\" title="Video reale '+d.n+'" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';loadReal.remove()};
  const realVideo=card.querySelector('video.real'),realPath=realFor(d);
  if(realVideo){
- card.querySelector('.loadreal').onclick=async()=>{if(!realVideo.src)realVideo.src=realPath;try{await realVideo.play()}catch(e){status.textContent='Tocca il pulsante Play sulla ripresa reale.'}};
+ realVideo.addEventListener('timeupdate',()=>{if(realVideo.currentTime>=6)realVideo.currentTime=0});
+ card.querySelector('.loadreal').onclick=async()=>{if(!realVideo.src)realVideo.src=realPath;realVideo.currentTime=0;try{await realVideo.play()}catch(e){status.textContent='Tocca il pulsante Play sulla ripresa reale.'}};
  card.querySelector('.savereal').onclick=async e=>{const b=e.currentTarget;b.disabled=true;status.textContent='Salvataggio della ripresa reale offline…';
   try{const cache=await caches.open(VIDEO_CACHE);await cache.add(realPath);status.textContent='✓ Ripresa reale salvata: la trovi anche senza connessione.'}
   catch(err){status.textContent='Salvataggio non riuscito: controlla la connessione e riprova.'}b.disabled=false};
