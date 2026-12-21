@@ -165,7 +165,7 @@ const REAL_CREDITS={
  'videos/real-montagne.mp4':'Ripresa reale: Yaroslav Shuraev, via Pexels (licenza libera)',
  'videos/real-foresta.mp4':'Ripresa reale: Taryn Elliott, via Pexels (licenza libera)',
  'videos/real-campanile.mp4':'Ripresa reale: K, via Pexels (licenza libera)'};
-function realFor(d){
+function realFor(d){if(d.motion==='truckL')return 'videos/real-ai-truck-left.mp4';
  const M={
  push:'push',diagPush:'push',pushTilt:'push',
  pull:'pull',diagPull:'pull',pullTilt:'pull',
