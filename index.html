@@ -278,7 +278,7 @@ function bindCard(card){
    b.disabled=false;
  };
  const loadReal=card.querySelector('.loadyt');
- if(loadReal)loadReal.onclick=()=>{card.querySelector('.realframe').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+d.realYt+'?start='+d.realStart+'&autoplay=1&rel=0" title="Video reale '+d.n+'" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';loadReal.remove()};
+ if(loadReal)loadReal.onclick=()=>{card.querySelector('.realframe').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+d.realYt+'?start='+d.realStart+'&end='+(d.realStart+6)+'&autoplay=1&rel=0&loop=1&playlist='+d.realYt+'\" title="Video reale '+d.n+'" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';loadReal.remove()};
  const realVideo=card.querySelector('video.real'),realPath=realFor(d);
  if(realVideo){
  card.querySelector('.loadreal').onclick=async()=>{if(!realVideo.src)realVideo.src=realPath;try{await realVideo.play()}catch(e){status.textContent='Tocca il pulsante Play sulla ripresa reale.'}};
