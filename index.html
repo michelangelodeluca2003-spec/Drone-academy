@@ -204,9 +204,11 @@ function cardHTML(d,i){
     <button class="view">👁 Terza persona ⇄</button>
    </div></div>
   <div class="realbox"><h3 style="margin:4px 0">🎬 Video reale · dal minuto ${d.realMinute} · corrispondenza ${d.realScore}</h3>
-   <button class="loadreal primary">▶ Guarda il video reale</button>
+   <button class="loadyt primary">▶ Video YouTube: 6 secondi del movimento</button>
    <div class="realframe"></div>
-   <p class="muted">Solo il tratto del movimento, circa 20 secondi dal minuto indicato, in ripetizione. Video originale su YouTube, incorporato nell’app. Confrontalo con la simulazione 3D e i joystick Mode 2 qui sotto.</p></div>
+   <video class="real" controls playsinline loop preload="none" aria-label="Ripresa reale offline ${esc(d.n)}"></video>
+   <div class="videobtns"><button class="loadreal">▶ Ripresa reale offline</button><button class="savereal">⬇ Salva offline</button></div>
+   <p class="muted">Solo 6 secondi dal minuto indicato, in ripetizione. Video originale su YouTube: serve la connessione. Confrontalo con la simulazione 3D e i joystick Mode 2 qui sotto.</p></div>
   <div class="joygrid">
    <div class="joy"><b>STICK SINISTRO · MODE 2</b><div class="pad"><div class="knob knobL"></div></div><div class="vals valsL">Quota · Yaw</div></div>
    <div class="joy"><b>STICK DESTRO · MODE 2</b><div class="pad"><div class="knob knobR"></div></div><div class="vals valsR">Avanti/indietro · Laterale</div></div>
@@ -275,7 +277,7 @@ function bindCard(card){
    }catch(err){status.textContent='Non sono riuscito a salvarlo offline. Controlla la connessione e riprova.'}
    b.disabled=false;
  };
- const loadReal=card.querySelector('.loadreal');
+ const loadReal=card.querySelector('.loadyt');
  if(loadReal)loadReal.onclick=()=>{card.querySelector('.realframe').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+d.realYt+'?start='+d.realStart+'&autoplay=1&rel=0" title="Video reale '+d.n+'" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';loadReal.remove()};
  const realVideo=card.querySelector('video.real'),realPath=realFor(d);
  if(realVideo){
