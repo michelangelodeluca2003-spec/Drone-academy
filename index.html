@@ -197,7 +197,7 @@ function cardHTML(d,i){
     <button class="play">⏸ Pausa</button><button class="restart">↺ Riavvia</button>
     <input class="scrub" type="range" min="0" max="1000" value="0" aria-label="Timeline simulazione">
     <select class="speed" aria-label="Velocità"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option></select>
-    <button class="view">📷 Vista FPV</button>
+    <button class="view">👁 Terza persona ⇄</button>
    </div></div>
   <div class="joygrid">
    <div class="joy"><b>STICK SINISTRO · MODE 2</b><div class="pad"><div class="knob knobL"></div></div><div class="vals valsL">Quota · Yaw</div></div>
@@ -312,7 +312,7 @@ class Sim{
   card.querySelector('.restart').onclick=()=>{this.t=0;this.hold=0;this.playing=true;this.playBtn.textContent='⏸ Pausa';this.draw();this.loop()};
   this.scrub.oninput=()=>{this.t=this.scrub.value/1000;this.hold=0;this.draw()};
   card.querySelector('.speed').onchange=e=>this.speed=+e.target.value;
-  const vb=card.querySelector('.view');vb.onclick=()=>{this.view=this.view==='ext'?'fpv':'ext';vb.textContent=this.view==='ext'?'📷 Vista FPV':'👁 Terza persona';this.draw()};
+  const vb=card.querySelector('.view');vb.onclick=()=>{this.view=this.view==='ext'?'fpv':'ext';vb.textContent=this.view==='ext'?'👁 Terza persona ⇄':'📷 Vista FPV ⇄';this.draw()};
  }
  start(){if(activeSim&&activeSim!==this)activeSim.stop();activeSim=this;this.t=0;this.hold=0;this.playing=true;this.playBtn.textContent='⏸ Pausa';
   this.init3D();this.draw();this.loop()}
@@ -448,7 +448,7 @@ class Sim{
   if(this.view==='fpv'){
    camera.position.copy(dp).add(fwd.clone().multiplyScalar(1.6)).add(new THREE.Vector3(0,.35,0));
    camera.lookAt(dp.clone().add(fwd.clone().multiplyScalar(18)));
-   this.label.textContent='📷 CAMERA DRONE · Gimbal '+Math.round(st.g)+'° · quota '+st.z.toFixed(1)+' m';
+   this.label.textContent='📷 VISTA FPV · Gimbal '+Math.round(st.g)+'° · quota '+st.z.toFixed(1)+' m';
   }else{
    const subj=isTracking?this.V(st.sx,st.sy,1):new THREE.Vector3(0,3.5,0);
    const center=dp.clone().add(subj).multiplyScalar(.5);
