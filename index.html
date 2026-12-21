@@ -205,17 +205,19 @@ function bindCard(card){
  card.querySelector('.star').onclick=()=>{favs.has(i)?favs.delete(i):favs.add(i);localStorage.setItem('dca-favs',JSON.stringify([...favs]));render()};
  card.querySelector('.done').onchange=e=>{e.target.checked?done.add(i):done.delete(i);localStorage.setItem('dca-done',JSON.stringify([...done]));updateProgress();document.querySelector('#count').textContent=document.querySelector('#count').textContent.replace(/\d+ completati/,done.size+' completati')};
  const sim=new Sim(card,d);
+ const resetMedia=()=>{card.querySelectorAll('video').forEach(v=>{try{v.pause();v.currentTime=0}catch(e){}})};
  const moreBtn=card.querySelector('.more');
  moreBtn.setAttribute('aria-expanded','false');
  moreBtn.onclick=()=>{
    const open=!card.classList.contains('open');
    const topBefore=card.getBoundingClientRect().top;
-   document.querySelectorAll('.card.open').forEach(c=>{if(c!==card){c.classList.remove('open');const b=c.querySelector('.more');b.setAttribute('aria-expanded','false');b.textContent='▶ Simulazione 3D e istruzioni ▾'}});
+   document.querySelectorAll('.card.open').forEach(c=>{if(c!==card){c.querySelectorAll('video').forEach(v=>{try{v.pause();v.currentTime=0}catch(e){}});c.classList.remove('open');const b=c.querySelector('.more');b.setAttribute('aria-expanded','false');b.textContent='▶ Simulazione 3D e istruzioni ▾'}});
    card.classList.toggle('open',open);
    moreBtn.setAttribute('aria-expanded',String(open));
    moreBtn.textContent=open?'▲ Chiudi sezione':'▶ Simulazione 3D e istruzioni ▾';
    const delta=card.getBoundingClientRect().top-topBefore;
    if(delta)scrollBy(0,delta);
+   resetMedia();
    if(open)sim.start();else sim.stop();
  };
  const video=card.querySelector('video.demo'),status=card.querySelector('.videostatus');
@@ -277,7 +279,7 @@ class Sim{
   card.querySelector('.speed').onchange=e=>this.speed=+e.target.value;
   const vb=card.querySelector('.view');vb.onclick=()=>{this.view=this.view==='ext'?'fpv':'ext';vb.textContent=this.view==='ext'?'📷 Camera drone':'🧭 Vista esterna';this.draw()};
  }
- start(){if(activeSim&&activeSim!==this)activeSim.stop();activeSim=this;this.playing=true;this.playBtn.textContent='⏸ Pausa';
+ start(){if(activeSim&&activeSim!==this)activeSim.stop();activeSim=this;this.t=0;this.hold=0;this.playing=true;this.playBtn.textContent='⏸ Pausa';
   this.init3D();this.draw();this.loop()}
  stop(){this.playing=false;if(this.raf)cancelAnimationFrame(this.raf);this.raf=null;this.destroy3D()}
  loop(){if(this.raf)cancelAnimationFrame(this.raf);this.last=performance.now();
