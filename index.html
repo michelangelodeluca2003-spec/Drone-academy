@@ -75,6 +75,17 @@ a.btn{background:var(--panel2);border:1px solid var(--line);text-decoration:none
 </section>
 
 
+<section class="card">
+<h2>🎬 Video dimostrativi e uso offline</h2>
+<p>Ogni manovra ha un <b>video dimostrativo MP4</b> della simulazione: puoi guardarlo nella scheda, scaricarlo sul telefono oppure salvarlo nella memoria dell’app per consultarlo senza connessione.</p>
+<p class="muted">Le simulazioni 3D, in terza persona e FPV, e le istruzioni funzionano offline dopo la prima apertura del sito.</p>
+<div class="videobtns">
+<button id="downloadall" class="gold">⬇ Salva tutti i video dimostrativi offline</button>
+<button id="checkoffline">Controlla video salvati</button>
+</div>
+<p id="offlinestatus" class="muted" aria-live="polite"></p>
+</section>
+
 <div class="tools">
 <input id="search" type="search" placeholder="Cerca un movimento…" aria-label="Cerca un movimento">
 <select id="level" aria-label="Livello"><option value="Tutti">Tutti i livelli</option><option>Principiante</option><option>Intermedio</option><option>Avanzato</option></select>
@@ -186,6 +197,15 @@ function cardHTML(d,i){
   <div class="callout"><b>Impostazioni consigliate:</b> ${esc(d.setup)}</div>
   <h3>Istruzioni passo passo</h3><ol class="steps">${d.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
   <div class="callout danger"><b>Errori da evitare:</b> ${esc(d.errors)}</div>
+  <h3>Video dimostrativo</h3>
+  <video class="demo" controls playsinline preload="none" data-src="${d.video}" poster=""></video>
+  <div class="videobtns">
+   <button class="loadvideo primary">▶ Carica e guarda il video</button>
+   <a class="btn" href="${d.video}" download>⬇ Scarica MP4</a>
+   <button class="saveoffline">📴 Salva offline</button>
+   <a class="btn" target="_blank" rel="noopener" href="${yt}">▶ Altri esempi su YouTube</a>
+  </div>
+  <p class="muted videostatus" aria-live="polite"></p>
   <label class="donebox"><input type="checkbox" class="done" ${done.has(i)?'checked':''}> Ho provato e completato questa manovra</label>
  </div></div></article>`;
 }
@@ -204,7 +224,6 @@ function bindCard(card){
  card.querySelector('.star').onclick=()=>{favs.has(i)?favs.delete(i):favs.add(i);localStorage.setItem('dca-favs',JSON.stringify([...favs]));render()};
  card.querySelector('.done').onchange=e=>{e.target.checked?done.add(i):done.delete(i);localStorage.setItem('dca-done',JSON.stringify([...done]));updateProgress();document.querySelector('#count').textContent=document.querySelector('#count').textContent.replace(/\d+ completati/,done.size+' completati')};
  const sim=new Sim(card,d);
- }
  const resetMedia=()=>{card.querySelectorAll('video').forEach(v=>{try{v.pause();v.currentTime=0}catch(e){}})};
  const moreBtn=card.querySelector('.more');
  moreBtn.setAttribute('aria-expanded','false');
@@ -244,6 +263,7 @@ function bindCard(card){
   try{const cache=await caches.open(VIDEO_CACHE);await cache.add(realPath);status.textContent='✓ Ripresa reale salvata: la trovi anche senza connessione.'}
   catch(err){status.textContent='Salvataggio non riuscito: controlla la connessione e riprova.'}b.disabled=false};
  }
+ }
 }
 
 async function refreshOfflineBadges(){
@@ -266,8 +286,8 @@ const _da=document.querySelector('#downloadall');if(_da)_da.onclick=async e=>{
  const b=e.currentTarget,el=document.querySelector('#offlinestatus');b.disabled=true;
  try{
   const cache=await caches.open(VIDEO_CACHE);let n=0;
-  const all=[...DATA.map(d=>d.video),...new Set(DATA.map(d=>realFor(d)))];for(const v of all){if(!(await cache.match(v)))await cache.add(v);n++;el.textContent='Salvataggio video e riprese reali offline: '+n+'/'+all.length+'…'}
-  el.textContent='✓ Fatto: tutti i 50 video e le riprese reali sono consultabili offline.';refreshOfflineBadges();
+  const all=[...DATA.map(d=>d.video)];for(const v of all){if(!(await cache.match(v)))await cache.add(v);n++;el.textContent='Salvataggio video dimostrativi offline: '+n+'/'+all.length+'…'}
+  el.textContent='✓ Fatto: tutti i 50 video dimostrativi sono consultabili offline.';refreshOfflineBadges();
  }catch(err){el.textContent='Download interrotto: controlla connessione e spazio libero, poi riprova. I video già salvati restano disponibili.'}
  b.disabled=false;
 };
@@ -281,7 +301,7 @@ class Sim{
   card.querySelector('.restart').onclick=()=>{this.t=0;this.hold=0;this.playing=true;this.playBtn.textContent='⏸ Pausa';this.draw();this.loop()};
   this.scrub.oninput=()=>{this.t=this.scrub.value/1000;this.hold=0;this.draw()};
   card.querySelector('.speed').onchange=e=>this.speed=+e.target.value;
-  const vb=card.querySelector('.view');vb.onclick=()=>{this.view=this.view==='ext'?'fpv':'ext';vb.textContent=this.view==='ext'?'📷 Vista FPV':'🧭 Vista esterna';this.draw()};
+  const vb=card.querySelector('.view');vb.onclick=()=>{this.view=this.view==='ext'?'fpv':'ext';vb.textContent=this.view==='ext'?'📷 Vista FPV':'👁 Terza persona';this.draw()};
  }
  start(){if(activeSim&&activeSim!==this)activeSim.stop();activeSim=this;this.t=0;this.hold=0;this.playing=true;this.playBtn.textContent='⏸ Pausa';
   this.init3D();this.draw();this.loop()}
