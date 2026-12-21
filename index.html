@@ -215,8 +215,9 @@ function bindCard(card){
    card.classList.toggle('open',open);
    moreBtn.setAttribute('aria-expanded',String(open));
    moreBtn.textContent=open?'▲ Chiudi sezione':'▶ Simulazione 3D e istruzioni ▾';
-   const delta=card.getBoundingClientRect().top-topBefore;
-   if(delta)scrollBy(0,delta);
+   const anchorUntil=performance.now()+450;
+   const anchor=()=>{const d=card.getBoundingClientRect().top-topBefore;if(d)scrollBy(0,d);if(performance.now()<anchorUntil)requestAnimationFrame(anchor)};
+   requestAnimationFrame(anchor);
    resetMedia();
    if(open)sim.start();else sim.stop();
  };
