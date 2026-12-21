@@ -79,7 +79,7 @@ a.btn{background:var(--panel2);border:1px solid var(--line);text-decoration:none
 <p>Ogni manovra ha un <b>video dimostrativo MP4</b> della simulazione e una <b>ripresa reale</b> del risultato finale (stock gratuito Pexels o fotorealistica generata): puoi guardarlo nella scheda, scaricarlo sul telefono oppure salvarlo nella memoria dell’app per consultarlo senza connessione.</p>
 <p class="muted">Le simulazioni 3D e le istruzioni funzionano offline dopo la prima apertura del sito. I video vengono salvati offline solo quando tocchi “Salva offline”, così non occupiamo spazio senza il tuo permesso.</p>
 <div class="videobtns">
-<button id="downloadall" class="gold">⬇ Salva tutti i video e le riprese reali offline (15,4 MB)</button>
+<button id="downloadall" class="gold">⬇ Salva tutti i video e le riprese reali offline (23,1 MB)</button>
 <button id="checkoffline">Controlla video salvati</button>
 </div>
 <p id="offlinestatus" class="muted" aria-live="polite"></p>
@@ -126,6 +126,20 @@ const REAL_CREDITS={
  'videos/real-generato-pedestal-down.mp4':'Ripresa fotorealistica generata con IA, discesa verticale esatta',
  'videos/real-generato-pan.mp4':'Ripresa fotorealistica generata con IA, pan/yaw esatto',
  'videos/real-generato-pan-rev.mp4':'Ripresa fotorealistica generata con IA, pan/yaw esatto',
+ 'videos/real-generato-reveal.mp4':'Ripresa fotorealistica generata con IA, stesso movimento della simulazione',
+ 'videos/real-generato-reveal-rev.mp4':'Ripresa fotorealistica generata con IA, stesso movimento della simulazione',
+ 'videos/real-generato-topdown.mp4':'Ripresa fotorealistica generata con IA, stesso movimento della simulazione',
+ 'videos/real-generato-topdown-down.mp4':'Ripresa fotorealistica generata con IA, stesso movimento della simulazione',
+ 'videos/real-generato-topslide.mp4':'Ripresa fotorealistica generata con IA, stesso movimento della simulazione',
+ 'videos/real-generato-toppush.mp4':'Ripresa fotorealistica generata con IA, stesso movimento della simulazione',
+ 'videos/real-generato-helix.mp4':'Ripresa fotorealistica generata con IA, stesso movimento della simulazione',
+ 'videos/real-generato-helix-down.mp4':'Ripresa fotorealistica generata con IA, stesso movimento della simulazione',
+ 'videos/real-generato-tracking.mp4':'Ripresa fotorealistica generata con IA, stesso movimento della simulazione',
+ 'videos/real-generato-tracking-rev.mp4':'Ripresa fotorealistica generata con IA, stesso movimento della simulazione',
+ 'videos/real-generato-diagrise.mp4':'Ripresa fotorealistica generata con IA, stesso movimento della simulazione',
+ 'videos/real-generato-diagrise-rev.mp4':'Ripresa fotorealistica generata con IA, stesso movimento della simulazione',
+ 'videos/real-generato-epic.mp4':'Ripresa fotorealistica generata con IA, stesso movimento della simulazione',
+ 'videos/real-generato-orbit-rev.mp4':'Ripresa fotorealistica generata con IA, stesso movimento della simulazione',
  'videos/real-orbit-castello.mp4':'Ripresa reale: K, via Pexels (licenza libera)',
  'videos/real-castello.mp4':'Ripresa reale: Marek Ondrásky, via Pexels (licenza libera)',
  'videos/real-castello-citta.mp4':'Ripresa reale: Arnis Rascal, via Pexels (licenza libera)',
@@ -138,26 +152,26 @@ const REAL_CREDITS={
  'videos/real-foresta.mp4':'Ripresa reale: Taryn Elliott, via Pexels (licenza libera)',
  'videos/real-campanile.mp4':'Ripresa reale: K, via Pexels (licenza libera)'};
 function realFor(d){
- const m=d.motion;
- if(['orbit','orbitCW','orbitCCW','orbitRise','orbitDrop','orbitGimbal'].includes(m))return'videos/real-generato-orbit.mp4';
- if(['helixUp','helixDown','wideArc'].includes(m))return'videos/real-generato-orbit.mp4';
- if(['pull','diagPull','pullTilt','dronie','epic'].includes(m))return'videos/real-generato-pull.mp4';
- if(['push','diagPush','pushTilt'].includes(m))return'videos/real-generato-push.mp4';
- if(['truckL','crabL','parallaxL'].includes(m))return'videos/real-generato-truck.mp4';
- if(['truckR','crabR','parallaxR'].includes(m))return'videos/real-generato-truck-rev.mp4';
- if(['diagDesc','lateralDesc','descendingCurve'].includes(m))return'videos/real-palazzo.mp4';
- if(['panR','yawReveal'].includes(m))return'videos/real-generato-pan.mp4';
- if(['panL'].includes(m))return'videos/real-generato-pan-rev.mp4';
- if(['fwdPan','revPan'].includes(m))return'videos/real-montagne.mp4';
- if(['up','craneUp','gimbalUp'].includes(m))return'videos/real-generato-pedestal.mp4';
- if(['down','craneDown','gimbalDown'].includes(m))return'videos/real-generato-pedestal-down.mp4';
- if(['revealF','revealR','revealSide'].includes(m))return'videos/real-foresta.mp4';
- if(['topRise','topDesc'].includes(m))return'videos/real-topdown-costa.mp4';
- if(['topSlide','topPush'].includes(m))return'videos/real-topdown-foresta.mp4';
- if(['diagRise','lateralRise','risingCurve'].includes(m))return'videos/real-castello-citta.mp4';
- if(m==='sideTrack')return'videos/real-tracking-auto.mp4';
- if(['fwdTrack','backTrack'].includes(m))return'videos/real-tracking-furgone.mp4';
- return'videos/real-castello.mp4';
+ const M={
+ push:'push',diagPush:'push',pushTilt:'push',
+ pull:'pull',diagPull:'pull',pullTilt:'pull',
+ truckL:'truck',crabL:'truck',parallaxL:'truck',revealSide:'truck',lateralRise:'truck',
+ truckR:'truck-rev',crabR:'truck-rev',parallaxR:'truck-rev',lateralDesc:'truck-rev',
+ panR:'pan',yawReveal:'pan',fwdPan:'pan',
+ panL:'pan-rev',revPan:'pan-rev',
+ up:'pedestal',craneUp:'pedestal',gimbalUp:'pedestal',
+ down:'pedestal-down',craneDown:'pedestal-down',gimbalDown:'pedestal-down',
+ revealF:'reveal',revealR:'reveal-rev',
+ dronie:'epic',epic:'epic',
+ topRise:'topdown',topDesc:'topdown-down',topSlide:'topslide',topPush:'toppush',
+ sideTrack:'tracking',fwdTrack:'tracking',backTrack:'tracking-rev',
+ orbit:'orbit',orbitCW:'orbit',wideArc:'orbit',orbitGimbal:'orbit',
+ orbitCCW:'orbit-rev',
+ helixUp:'helix',orbitRise:'helix',
+ helixDown:'helix-down',orbitDrop:'helix-down',
+ diagRise:'diagrise',risingCurve:'diagrise',
+ diagDesc:'diagrise-rev',descendingCurve:'diagrise-rev'};
+ return 'videos/real-generato-'+(M[d.motion]||'orbit')+'.mp4';
 }
 
 function cardHTML(d,i){
