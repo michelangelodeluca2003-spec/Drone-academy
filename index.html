@@ -20,8 +20,11 @@ input[type=search]{width:100%;grid-column:1/-1}.count{color:var(--muted);font-si
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0}
 .card h2{font-size:18px;margin:0 0 5px}.meta{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.07em}
 .card p{margin:8px 0;color:#d9e2ef}.cmd{background:var(--panel2);border-radius:10px;padding:10px;margin:10px 0;font-weight:650}
-small,.muted{color:var(--muted)}.detail{display:none;border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
-.card.open .detail{display:block}.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+small,.muted{color:var(--muted)}.detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease;border-top:1px solid transparent;margin-top:0}
+.detail-inner{overflow:hidden;min-height:0}
+.card.open .detail{grid-template-rows:1fr;border-top-color:var(--line);margin-top:12px}
+.card.open .detail-inner{padding-top:12px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
 button{cursor:pointer}button.primary{background:var(--accent);color:#06151a;border:0;font-weight:700}
 button.gold{background:var(--accent2);color:#241a00;border:0;font-weight:700}button:disabled{opacity:.55;cursor:wait}
 .star{font-size:20px;padding:4px 10px}.stickgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -150,7 +153,7 @@ function cardHTML(d,i){
  <button class="star" aria-label="Preferito">${favs.has(i)?'★':'☆'}</button></div>
  <p>${esc(d.d)}</p><div class="cmd">🎮 ${esc(d.cmd)}</div>
  <div class="row"><button class="more primary">▶ Simulazione 3D e istruzioni ▾</button><span class="badge offlinebadge hidden">✓ Video offline</span></div>
- <div class="detail">
+ <div class="detail"><div class="detail-inner">
   <div class="simwrap"><div class="simlabel">🧭 VISTA ESTERNA 3D</div><canvas class="sim" width="720" height="450" aria-label="Simulazione 3D ${esc(d.n)}"></canvas>
    <div class="simcontrols">
     <button class="play">⏸ Pausa</button><button class="restart">↺ Riavvia</button>
@@ -185,7 +188,7 @@ function cardHTML(d,i){
   </div>
   <p class="muted">${REAL_CREDITS[real]}. Esempio reale per questo tipo di movimento; la simulazione 3D sopra mostra la manovra esatta.</p>
   <label class="donebox"><input type="checkbox" class="done" ${done.has(i)?'checked':''}> Ho provato e completato questa manovra</label>
- </div></article>`;
+ </div></div></article>`;
 }
 
 let activeSim=null;
@@ -202,11 +205,18 @@ function bindCard(card){
  card.querySelector('.star').onclick=()=>{favs.has(i)?favs.delete(i):favs.add(i);localStorage.setItem('dca-favs',JSON.stringify([...favs]));render()};
  card.querySelector('.done').onchange=e=>{e.target.checked?done.add(i):done.delete(i);localStorage.setItem('dca-done',JSON.stringify([...done]));updateProgress();document.querySelector('#count').textContent=document.querySelector('#count').textContent.replace(/\d+ completati/,done.size+' completati')};
  const sim=new Sim(card,d);
- card.querySelector('.more').onclick=()=>{
+ const moreBtn=card.querySelector('.more');
+ moreBtn.setAttribute('aria-expanded','false');
+ moreBtn.onclick=()=>{
    const open=!card.classList.contains('open');
-   document.querySelectorAll('.card.open').forEach(c=>{if(c!==card)c.classList.remove('open')});
+   const topBefore=card.getBoundingClientRect().top;
+   document.querySelectorAll('.card.open').forEach(c=>{if(c!==card){c.classList.remove('open');const b=c.querySelector('.more');b.setAttribute('aria-expanded','false');b.textContent='▶ Simulazione 3D e istruzioni ▾'}});
    card.classList.toggle('open',open);
-   if(open){sim.start();card.scrollIntoView({behavior:'smooth',block:'start'})}else sim.stop();
+   moreBtn.setAttribute('aria-expanded',String(open));
+   moreBtn.textContent=open?'▲ Chiudi sezione':'▶ Simulazione 3D e istruzioni ▾';
+   const delta=card.getBoundingClientRect().top-topBefore;
+   if(delta)scrollBy(0,delta);
+   if(open)sim.start();else sim.stop();
  };
  const video=card.querySelector('video.demo'),status=card.querySelector('.videostatus');
  card.querySelector('.loadvideo').onclick=async()=>{
