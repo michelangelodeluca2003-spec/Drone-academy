@@ -53,6 +53,16 @@ a.btn{background:var(--panel2);border:1px solid var(--line);text-decoration:none
 .donebox{display:flex;gap:8px;align-items:center;margin-top:10px;color:#d9e2ef}.donebox input{width:20px;height:20px;accent-color:var(--accent)}
 #netstatus{font-size:13px}.hidden{display:none!important}
 @media(max-width:520px){.tools{grid-template-columns:1fr}.tools select{width:100%}.pad{width:104px;height:104px}}
+
+main{max-width:760px;margin:0 auto;padding:12px}
+button,.btn{min-height:48px;font-size:16px;border-radius:12px}
+input,select{min-height:52px;font-size:16px;border-radius:12px;width:100%}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg,#0b1220);padding:10px 0;display:grid;gap:8px}
+.card{border-radius:18px}
+.more{width:100%;font-size:17px;font-weight:700}
+.star{font-size:26px;min-width:48px}
+h1{font-size:30px}
+.simcontrols button,.simcontrols select{min-height:44px}
 </style>
 </head>
 <body>
@@ -63,6 +73,14 @@ a.btn{background:var(--panel2);border:1px solid var(--line);text-decoration:none
 <div class="progresswrap"><div class="row"><b>Il tuo percorso</b><span id="progresstext" class="muted">0/50 completate</span></div><div class="progressbar"><i id="progressfill"></i></div></div>
 </div></header>
 <main>
+<p class="muted" style="font-size:17px">Scegli una manovra, aprila e guarda il 3D con i joystick.</p>
+<div class="tools">
+<input id="search" type="search" placeholder="Cerca un movimento…" aria-label="Cerca un movimento">
+<select id="level" aria-label="Livello"><option value="Tutti">Tutti i livelli</option><option>Principiante</option><option>Intermedio</option><option>Avanzato</option></select>
+<select id="category" aria-label="Categoria"><option value="Tutte">Tutte le categorie</option><option>Lineari</option><option>Verticali</option><option>Orbit e curve</option><option>Tracking e parallasse</option><option>Combinati</option></select>
+</div>
+<div class="row"><div class="count" id="count"></div><button id="favs">☆ Solo preferiti</button></div>
+<div id="list"></div>
 <section class="card">
 <h2>🎮 Comandi Mode 2 – schema rapido</h2>
 <div class="stickgrid">
@@ -86,13 +104,6 @@ a.btn{background:var(--panel2);border:1px solid var(--line);text-decoration:none
 <p id="offlinestatus" class="muted" aria-live="polite"></p>
 </section>
 
-<div class="tools">
-<input id="search" type="search" placeholder="Cerca un movimento…" aria-label="Cerca un movimento">
-<select id="level" aria-label="Livello"><option value="Tutti">Tutti i livelli</option><option>Principiante</option><option>Intermedio</option><option>Avanzato</option></select>
-<select id="category" aria-label="Categoria"><option value="Tutte">Tutte le categorie</option><option>Lineari</option><option>Verticali</option><option>Orbit e curve</option><option>Tracking e parallasse</option><option>Combinati</option></select>
-</div>
-<div class="row"><div class="count" id="count"></div><button id="favs">☆ Solo preferiti</button></div>
-<div id="list"></div>
 <footer>Manuale didattico generico per droni multirotore. I comandi presuppongono Mode 2 standard; gimbal, velocità e risposta variano in base al modello. Prova solo in area consentita, libera e sicura, mantenendo VLOS e rispettando le regole applicabili. Non usare queste schede come autorizzazione al volo.</footer>
 </main>
 <script>/**
