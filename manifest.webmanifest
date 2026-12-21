@@ -1,16 +1,15 @@
-
 {
   "id": "/Drone-academy/",
-  "name": "Drone Academy",
-  "short_name": "Drone Academy",
-  "description": "Academy completa per piloti di droni multirotore",
+  "name": "MikeFly",
+  "short_name": "MikeFly",
+  "description": "MikeFly - Video and Photography: 50 manovre cinematiche con simulazioni 3D, joystick Mode 2 e riprese reali",
   "lang": "it-IT",
   "start_url": "/Drone-academy/",
   "scope": "/Drone-academy/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#101820",
-  "theme_color": "#101820",
+  "background_color": "#20404f",
+  "theme_color": "#20404f",
   "icons": [
     {
       "src": "/Drone-academy/icon-192.png",
