@@ -100,9 +100,9 @@ h1{font-size:30px}
 <section class="card">
 <h2>🎬 Video dimostrativi e uso offline</h2>
 <p>Ogni manovra ha un <b>video dimostrativo MP4</b> della simulazione: puoi guardarlo nella scheda, scaricarlo sul telefono oppure salvarlo nella memoria dell’app per consultarlo senza connessione.</p>
-<p class="muted">Le simulazioni 3D, in terza persona e FPV, e le istruzioni funzionano offline dopo la prima apertura del sito.</p>
+<p class="muted">Tutto è consultabile offline: simulazioni 3D terza persona/FPV, joystick e istruzioni dopo la prima apertura; video AI e dimostrativi dopo averli salvati con il pulsante qui sotto.</p>
 <div class="videobtns">
-<button id="downloadall" class="gold">⬇ Salva tutti i video dimostrativi offline</button>
+<button id="downloadall" class="gold">⬇ Salva TUTTO offline (video AI + dimostrativi)</button>
 <button id="checkoffline">Controlla video salvati</button>
 </div>
 <p id="offlinestatus" class="muted" aria-live="polite"></p>
@@ -306,8 +306,8 @@ const _da=document.querySelector('#downloadall');if(_da)_da.onclick=async e=>{
  const b=e.currentTarget,el=document.querySelector('#offlinestatus');b.disabled=true;
  try{
   const cache=await caches.open(VIDEO_CACHE);let n=0;
-  const all=[...DATA.map(d=>d.video)];for(const v of all){if(!(await cache.match(v)))await cache.add(v);n++;el.textContent='Salvataggio video dimostrativi offline: '+n+'/'+all.length+'…'}
-  el.textContent='✓ Fatto: tutti i 50 video dimostrativi sono consultabili offline.';refreshOfflineBadges();
+  const all=[...new Set([...DATA.map(d=>d.video),...DATA.map(d=>realFor(d))])];for(const v of all){if(!(await cache.match(v)))await cache.add(v);n++;el.textContent='Salvataggio offline: '+n+'/'+all.length+'…'}
+  el.textContent='✓ Fatto: tutto è consultabile offline: simulazioni 3D, joystick, istruzioni, video AI e video dimostrativi.';refreshOfflineBadges();
  }catch(err){el.textContent='Download interrotto: controlla connessione e spazio libero, poi riprova. I video già salvati restano disponibili.'}
  b.disabled=false;
 };
