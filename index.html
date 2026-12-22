@@ -680,6 +680,7 @@ btns[2].onclick=()=>{document.querySelector('#quizscreen').hidden=false;window.s
 card.appendChild(box)});
 
 });
+document.addEventListener('play',e=>{document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()})},true); /* solo uno alla volta */
 const qz=document.querySelector('#quiz');
 if(qz){qz.innerHTML=QUIZ.map((q,i)=>'<fieldset><legend>'+(i+1)+'. '+q[0]+'</legend>'+q[1].map((a,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'"> '+a+'</label><br>').join('')+'</fieldset>').join('');
 document.querySelector('.quizhome').onclick=()=>{document.querySelector('#quizscreen').hidden=true;window.scrollTo({top:0,behavior:'smooth'})};
