@@ -222,7 +222,7 @@ h2{color:#0b2f42}
 
 /* Video solo nelle loro sezioni */
 .card .realbox{display:none}
-</style>
+.simwrap{display:none!important}</style>
 </head>
 <body>
 <header><div class="header-in">
@@ -351,7 +351,7 @@ const real=realFor(d);
  <div class="row"><div><div class="meta">${esc(d.c)} · ${esc(d.l)}</div><h2>${String(i+1).padStart(2,'0')}. ${esc(d.it)} · ${esc(d.n)}</h2></div>
  <button class="star" aria-label="Preferito">${favs.has(i)?'★':'☆'}</button></div>
  <p>${esc(d.d)}</p><div class="cmd">🎮 ${esc(d.cmd)}</div>
- <div class="row"><button class="more primary">▶ Simulazione 3D e istruzioni ▾</button></div>
+ <div class="row"><button class="more primary">▶ Istruzioni ▾</button></div>
  <div class="detail"><div class="detail-inner">
   <div class="simwrap"><div class="simlabel">👁 TERZA PERSONA</div><canvas class="sim" width="720" height="450" aria-label="Simulazione 3D ${esc(d.n)}"></canvas>
    <div class="simcontrols">
@@ -379,7 +379,7 @@ const real=realFor(d);
    <div class="gimbal"><div class="row"><span>🎥 Inclinazione gimbal</span><b class="gval">-22°</b></div><div class="gbar"><i class="gfill"></i></div></div>
   </div>
   <div class="callout danger"><b>🕹 Istruzioni del movimento</b><p style="white-space:pre-line;margin:8px 0 0">${esc(d.howto)}</p></div>
-  <label class="donebox"><input type="checkbox" class="done" ${done.has(i)?'checked':''}> Ho provato e completato questa manovra</label>
+  <h3>Video dimostrativo</h3><video class="demo" controls playsinline preload="none" data-src="${d.video}"></video><div class="videobtns"><button class="loadvideo primary">▶ Guarda il video</button><button class="saveoffline">📴 Salva offline</button></div><p class="muted videostatus"></p><label class="donebox"><input type="checkbox" class="done" ${done.has(i)?'checked':''}> Ho provato e completato questa manovra</label>
  </div></div></article>`;
 }
 
@@ -403,10 +403,10 @@ function bindCard(card){
  moreBtn.onclick=()=>{
    const open=!card.classList.contains('open');
    const topBefore=card.getBoundingClientRect().top;
-   document.querySelectorAll('.card.open').forEach(c=>{if(c!==card){c.querySelectorAll('video').forEach(v=>{try{v.pause();v.currentTime=0}catch(e){}});c.classList.remove('open');const b=c.querySelector('.more');b.setAttribute('aria-expanded','false');b.textContent='▶ Simulazione 3D e istruzioni ▾'}});
+   document.querySelectorAll('.card.open').forEach(c=>{if(c!==card){c.querySelectorAll('video').forEach(v=>{try{v.pause();v.currentTime=0}catch(e){}});c.classList.remove('open');const b=c.querySelector('.more');b.setAttribute('aria-expanded','false');b.textContent='▶ Istruzioni ▾'}});
    card.classList.toggle('open',open);
    moreBtn.setAttribute('aria-expanded',String(open));
-   moreBtn.textContent=open?'▲ Chiudi sezione':'▶ Simulazione 3D e istruzioni ▾';
+   moreBtn.textContent=open?'▲ Chiudi sezione':'▶ Istruzioni ▾';
    const anchorUntil=performance.now()+450;
    const anchor=()=>{const d=card.getBoundingClientRect().top-topBefore;if(d)scrollBy(0,d);if(performance.now()<anchorUntil)requestAnimationFrame(anchor)};
    requestAnimationFrame(anchor);
