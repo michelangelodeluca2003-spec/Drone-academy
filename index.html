@@ -685,11 +685,16 @@ document.addEventListener('play',e=>{document.querySelectorAll('video').forEach(
 const qz=document.querySelector('#quiz');
 /* quizmanovre */
 DATA.forEach((d,i)=>{const div=document.createElement('div');div.className='vcard';div.id='qz-'+i;
-div.innerHTML='<h3>🧠 Quiz · '+d.n+'</h3><p>Qual è il comando giusto per questa manovra?</p><button class="primary">✅ '+d.cmd+'</button> <button>Stick a caso, veloce</button> <button>Solo gimbal, drone fermo</button><p class="qres"></p><button class="gold">Apri la manovra collegata</button>';
-const bs=div.querySelectorAll('button');
-bs[0].onclick=()=>{bs[0].style.background='#1a9e4b';bs[0].style.color='#fff';div.querySelector('.qres').textContent='✅ Corretta!'};
-bs[1].onclick=e=>{e.target.style.background='#d33';e.target.style.color='#fff';bs[0].style.background='#1a9e4b';bs[0].style.color='#fff';div.querySelector('.qres').textContent='❌ Sbagliata. Quella corretta è in verde.'};bs[2].onclick=bs[1].onclick;
-bs[3].onclick=()=>{document.querySelector('#quizscreen').hidden=true;const c=document.querySelectorAll('.card')[i];if(c){c.scrollIntoView();const m=c.querySelector('.more');if(m&&!c.classList.contains('open'))m.click()}};
+const wrong=[DATA[(i+7)%50],DATA[(i+19)%50],DATA[(i+31)%50]];
+const opts=[{t:'Eseguo il comando: '+d.cmd+'. Lo mantengo lento e costante, tengo il soggetto inquadrato e alla fine rilascio gli stick.',ok:true},
+{t:'Eseguo il comando: '+wrong[0].cmd+'. Lo mantengo lento e costante, tengo il soggetto inquadrato e alla fine rilascio gli stick.',ok:false},
+{t:'Eseguo il comando: '+wrong[1].cmd+'. Aumento la velocità a metà manovra per dare dinamica e correggo con il gimbal.',ok:false},
+{t:'Eseguo il comando: '+wrong[2].cmd+'. Muovo gli stick a scatti brevi, così il movimento risulta più cinematografico.',ok:false}];
+opts.sort((a,b)=>((i*7)%4)-((i*3)%4));
+div.innerHTML='<h3>🧠 Quiz · '+d.n+'</h3><p>Quale frase descrive il modo corretto di eseguire questa manovra?</p>'+opts.map((o,j)=>'<button class="qopt" style="display:block;width:100%;text-align:left;margin:8px 0">'+(j+1)+'. '+o.t+'</button>').join('')+'<p class="qres"></p><button class="gold">Apri la manovra collegata</button>';
+const bs=div.querySelectorAll('.qopt');
+bs.forEach((b,j)=>b.onclick=()=>{if(opts[j].ok){b.style.background='#1a9e4b';b.style.color='#fff';div.querySelector('.qres').textContent='✅ Corretta!'}else{b.style.background='#d33';b.style.color='#fff';bs.forEach((x,k)=>{if(opts[k].ok){x.style.background='#1a9e4b';x.style.color='#fff'}});div.querySelector('.qres').textContent='❌ Sbagliata. Quella corretta è in verde.'}});
+div.querySelector('.gold').onclick=()=>{document.querySelector('#quizscreen').hidden=true;const c=document.querySelectorAll('.card')[i];if(c){c.scrollIntoView();const m=c.querySelector('.more');if(m&&!c.classList.contains('open'))m.click()}};
 qz.appendChild(div)});
 
 function progressLevel(){const el=document.querySelector('#progresslevel');if(!el)return;const n=done.size;
