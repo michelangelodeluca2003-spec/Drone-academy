@@ -378,16 +378,7 @@ const real=realFor(d);
    <div class="joy"><b>STICK DESTRO · MODE 2</b><div class="pad"><div class="knob knobR"></div></div><div class="vals valsR">Avanti/indietro · Laterale</div></div>
    <div class="gimbal"><div class="row"><span>🎥 Inclinazione gimbal</span><b class="gval">-22°</b></div><div class="gbar"><i class="gfill"></i></div></div>
   </div>
-  <p><b>Come appare:</b> ${esc(d.res)}</p><h3>🕹 Istruzioni passo passo</h3><p style="white-space:pre-line">${esc(d.howto)}</p>
-  <div class="callout"><b>Obiettivo:</b> ${esc(d.res)}<br><b>Traiettoria:</b> ${esc(d.d)}<br>
-  <b>Partenza:</b> ${esc(d.start)} · <b>Arrivo:</b> ${esc(d.end)}<br>
-  <b>Altezza:</b> ${esc(d.height)} · <b>Distanza:</b> ${esc(d.distance)} · <b>Durata:</b> ${esc(d.duration)}<br>
-  <b>Velocità:</b> ${esc(d.speed)} · <b>Gimbal:</b> ${esc(d.gimbal)}<br>
-  <b>Stick Mode 2 (indicativi, non universali):</b> ${esc(d.stickpct)}. Dipendono dal drone e da sensibilità stick, modalità di volo lenta/normale/veloce, impostazioni velocità, vento e modello.</div>
-  <div class="callout"><b>Impostazioni consigliate:</b> ${esc(d.setup)}</div>
-  <h3>Istruzioni passo passo</h3><ol class="steps">${d.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
-  <div class="callout danger"><b>Errori da evitare:</b> ${esc(d.errors)}</div>
-  <div class="callout">${esc(d.exercise)}</div>
+  <div class="callout danger"><b>🕹 Istruzioni del movimento</b><p style="white-space:pre-line;margin:8px 0 0">${esc(d.howto)}</p></div>
   <h3>Video dimostrativo</h3>
   <video class="demo" controls playsinline preload="none" data-src="${d.video}" poster=""></video>
   <div class="videobtns">
