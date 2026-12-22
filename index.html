@@ -685,11 +685,12 @@ document.addEventListener('play',e=>{document.querySelectorAll('video').forEach(
 const qz=document.querySelector('#quiz');
 /* quizmanovre */
 DATA.forEach((d,i)=>{const div=document.createElement('div');div.className='vcard';div.id='qz-'+i;
+const paroleStick=t=>t.replace(/↑/g,'in avanti').replace(/↓/g,'indietro').replace(/←/g,'a sinistra').replace(/→/g,'a destra');
 const wrong=[DATA[(i+7)%50],DATA[(i+19)%50],DATA[(i+31)%50]];
-const opts=[{t:'Eseguo il comando: '+d.cmd+'. Lo mantengo lento e costante, tengo il soggetto inquadrato e alla fine rilascio gli stick.',ok:true},
-{t:'Eseguo il comando: '+wrong[0].cmd+'. Lo mantengo lento e costante, tengo il soggetto inquadrato e alla fine rilascio gli stick.',ok:false},
-{t:'Eseguo il comando: '+wrong[1].cmd+'. Aumento la velocità a metà manovra per dare dinamica e correggo con il gimbal.',ok:false},
-{t:'Eseguo il comando: '+wrong[2].cmd+'. Muovo gli stick a scatti brevi, così il movimento risulta più cinematografico.',ok:false}];
+const opts=[{t:'Eseguo il comando: '+paroleStick(d.cmd)+'. Lo mantengo lento e costante, tengo il soggetto inquadrato e alla fine rilascio gli stick.',ok:true},
+{t:'Eseguo il comando: '+paroleStick(wrong[0].cmd)+'. Lo mantengo lento e costante, tengo il soggetto inquadrato e alla fine rilascio gli stick.',ok:false},
+{t:'Eseguo il comando: '+paroleStick(wrong[1].cmd)+'. Aumento la velocità a metà manovra per dare dinamica e correggo con il gimbal.',ok:false},
+{t:'Eseguo il comando: '+paroleStick(wrong[2].cmd)+'. Muovo gli stick a scatti brevi, così il movimento risulta più cinematografico.',ok:false}];
 opts.sort((a,b)=>((i*7)%4)-((i*3)%4));
 div.innerHTML='<h3>🧠 Quiz · '+d.n+'</h3><p>Quale frase descrive il modo corretto di eseguire questa manovra?</p>'+opts.map((o,j)=>'<button class="qopt" style="display:block;width:100%;text-align:left;margin:8px 0">'+(j+1)+'. '+o.t+'</button>').join('')+'<p class="qres"></p><button class="gold">Apri la manovra collegata</button>';
 const bs=div.querySelectorAll('.qopt');
