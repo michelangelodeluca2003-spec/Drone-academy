@@ -153,6 +153,13 @@ canvas.sim{background:#0b2239;border-radius:18px}
 video.demo,video.real,video.pex{border-radius:18px}
 a{color:#c2410c}
 footer,.foot{color:#cfe0ea}
+
+/* Etichette e filtri leggibili, niente tagli */
+.badge{display:inline-flex;align-items:center;white-space:normal;word-break:break-word;line-height:1.35;padding:5px 12px;font-size:13px;margin:3px 4px 3px 0;max-width:100%}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.filters select{min-width:0;width:100%;text-overflow:ellipsis}
+.card .head{overflow:visible}
+select{padding-right:34px}
 </style>
 </head>
 <body>
