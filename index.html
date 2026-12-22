@@ -224,7 +224,7 @@ h2{color:#0b2f42}
 .card .realbox{display:none}
 
 .videoscreen .videobtns:first-child,.quizscreen .videobtns:first-of-type{position:sticky;top:0;z-index:90;background:#eef7fc;padding:10px 0}
-[hidden]{display:none!important}canvas.sim{filter:saturate(1.45) contrast(1.12) brightness(1.05)}.card.fatta{background:#cfeeff!important;border:2px solid #5fb6e8}.meta{display:inline-block;background:#cfeeff;color:#145a7a;padding:4px 10px;border-radius:999px;font-weight:700}select{background:#cfeeff!important;color:#145a7a!important;font-weight:700}</style>
+[hidden]{display:none!important}canvas.sim{filter:saturate(1.45) contrast(1.12) brightness(1.05)}.card.fatta{background:#cfeeff!important;border:2px solid #5fb6e8}.meta{display:inline-block;background:#cfeeff;color:#145a7a;padding:4px 10px;border-radius:999px;font-weight:700}select{background:#cfeeff!important;color:#145a7a!important;font-weight:700}.btnvideo{background:#d92632!important;color:#fff!important}.btnsim{background:#1b6fb5!important;color:#fff!important}.btnquiz{background:#a8dcf2!important;color:#145a7a!important}</style>
 </head>
 <body>
 <header><div class="header-in">
@@ -353,7 +353,7 @@ const real=realFor(d);
  <div class="row"><div><div class="meta">${esc(d.c)} · ${esc(d.l)}</div><h2>${String(i+1).padStart(2,'0')}. ${esc(d.it)} · ${esc(d.n)}</h2></div>
  <button class="star" aria-label="Preferito">${favs.has(i)?'★':'☆'}</button></div>
  <p>${esc(d.d)}</p><div class="cmd">🎮 ${esc(d.cmd)}</div>
- <div class="row"><button class="more primary">▶ Simulazione 3D e istruzioni ▾</button></div>
+ <div class="row"><button class="more btnsim">▶ Simulazione 3D e istruzioni ▾</button></div>
  <div class="detail"><div class="detail-inner">
   <div class="simwrap"><div class="simlabel">👁 TERZA PERSONA</div><canvas class="sim" width="720" height="450" aria-label="Simulazione 3D ${esc(d.n)}"></canvas>
    <div class="simcontrols">
@@ -673,7 +673,7 @@ al.appendChild(div)})}
 
 document.querySelectorAll('.card[data-i]').forEach((card,i)=>{const d=DATA[i];if(!d)return;
 const box=document.createElement('div');box.className='sectionlinks videobtns';
-box.innerHTML='<button class="gold">🎥 Apri video reale collegato</button><button>🧠 Quiz</button>';
+box.innerHTML='<button class="btnvideo">🎥 Apri video reale collegato</button><button class="btnquiz">🧠 Quiz</button>';
 const btns=box.querySelectorAll('button');
 btns[0].onclick=()=>{window._backY=window.scrollY;const sc=document.querySelector('#videoscreen');sc.hidden=false;const t=document.querySelector('#vreal-'+i);if(t){t.scrollIntoView();const v=t.querySelector('video');if(v){v.currentTime=0;v.play().catch(()=>{})}}else sc.scrollTop=0};
 btns[1].onclick=()=>{window._backY=window.scrollY;const sc=document.querySelector('#aiscreen');sc.hidden=false;const t=document.querySelector('#vai-'+i);if(t){t.scrollIntoView();const v=t.querySelector('video');if(v){v.currentTime=0;v.play().catch(()=>{})}}else sc.scrollTop=0};
