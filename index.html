@@ -415,7 +415,7 @@ function bindCard(card){
  };
  const video=card.querySelector('video.demo'),status=card.querySelector('.videostatus');
  if(video&&status){
- card.querySelector('.loadvideo')||document.createElement('button').onclick=async()=>{
+ (card.querySelector('.loadvideo')||document.createElement('button')).onclick=async()=>{
    if(!video.src){video.src=d.video}
    try{await video.play();status.textContent='In riproduzione.'}
    catch(e){status.textContent='Tocca il pulsante Play sul video per avviarlo.'}
