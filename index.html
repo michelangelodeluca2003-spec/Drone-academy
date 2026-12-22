@@ -695,7 +695,7 @@ const opts=[{t:'Eseguo il comando: '+paroleStick(d.cmd)+'. Lo mantengo lento e c
 {t:'Eseguo il comando: '+paroleStick(wrong[0].cmd)+'. Lo mantengo lento e costante, tengo il soggetto inquadrato e alla fine rilascio gli stick.',ok:false},
 {t:'Eseguo il comando: '+paroleStick(wrong[1].cmd)+'. Aumento la velocità a metà manovra per dare dinamica e correggo con il gimbal.',ok:false},
 {t:'Eseguo il comando: '+paroleStick(wrong[2].cmd)+'. Muovo gli stick a scatti brevi, così il movimento risulta più cinematografico.',ok:false}];
-opts.sort((a,b)=>((i*7)%4)-((i*3)%4));
+opts.sort(()=>Math.random()-0.5);
 div.innerHTML='<h3>Domanda '+(i+1)+') 🧠 Quiz · '+d.n+'</h3><p>Quale frase descrive il modo corretto di eseguire questa manovra?</p>'+opts.map((o,j)=>'<button class="qopt" style="display:block;width:100%;text-align:left;margin:8px 0">'+(j+1)+'. '+o.t+'</button>').join('')+'<p class="qres"></p><button class="gold">Apri la manovra collegata</button>';
 const bs=div.querySelectorAll('.qopt');
 bs.forEach((b,j)=>b.onclick=()=>{if(opts[j].ok){b.style.background='#1a9e4b';b.style.color='#fff';div.querySelector('.qres').textContent='✅ Corretta!'}else{b.style.background='#d33';b.style.color='#fff';bs.forEach((x,k)=>{if(opts[k].ok){x.style.background='#1a9e4b';x.style.color='#fff'}});div.querySelector('.qres').textContent='❌ Sbagliata. Quella corretta è in verde.'}});
