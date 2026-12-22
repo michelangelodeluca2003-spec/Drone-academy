@@ -224,7 +224,7 @@ h2{color:#0b2f42}
 .card .realbox{display:none}
 
 .videoscreen .videobtns:first-child,.quizscreen .videobtns:first-of-type{position:sticky;top:0;z-index:90;background:#eef7fc;padding:10px 0}
-[hidden]{display:none!important}canvas.sim{filter:saturate(1.45) contrast(1.12) brightness(1.05)}</style>
+[hidden]{display:none!important}canvas.sim{filter:saturate(1.45) contrast(1.12) brightness(1.05)}.card.fatta{background:#cfeeff!important;border:2px solid #5fb6e8}</style>
 </head>
 <body>
 <header><div class="header-in">
@@ -349,7 +349,7 @@ function realFor(d){const AI1=["push", "pull", "panL", "panR", "up", "down", "re
 
 function cardHTML(d,i){
 const real=realFor(d);
- return `<article class="card" data-i="${i}">
+ return `<article class="card${done.has(i)?' fatta':''}" data-i="${i}">
  <div class="row"><div><div class="meta">${esc(d.c)} · ${esc(d.l)}</div><h2>${String(i+1).padStart(2,'0')}. ${esc(d.it)} · ${esc(d.n)}</h2></div>
  <button class="star" aria-label="Preferito">${favs.has(i)?'★':'☆'}</button></div>
  <p>${esc(d.d)}</p><div class="cmd">🎮 ${esc(d.cmd)}</div>
@@ -397,7 +397,7 @@ function render(){
 function bindCard(card){
  const i=+card.dataset.i,d=DATA[i];
  card.querySelector('.star').onclick=()=>{favs.has(i)?favs.delete(i):favs.add(i);localStorage.setItem('dca-favs',JSON.stringify([...favs]));render()};
- card.querySelector('.done').onchange=e=>{e.target.checked?done.add(i):done.delete(i);localStorage.setItem('dca-done',JSON.stringify([...done]));updateProgress();document.querySelector('#count').textContent=document.querySelector('#count').textContent.replace(/\d+ completati/,done.size+' completati')};
+ card.querySelector('.done').onchange=e=>{e.target.checked?done.add(i):done.delete(i);card.classList.toggle('fatta',e.target.checked);localStorage.setItem('dca-done',JSON.stringify([...done]));updateProgress();document.querySelector('#count').textContent=document.querySelector('#count').textContent.replace(/\d+ completati/,done.size+' completati')};
  const sim=new Sim(card,d);card._sim=sim;
  const resetMedia=()=>{card.querySelectorAll('video').forEach(v=>{try{v.pause();v.currentTime=0}catch(e){}})};
  const moreBtn=card.querySelector('.more');
