@@ -677,12 +677,20 @@ box.innerHTML='<button class="gold">🎥 Apri video reale collegato</button><but
 const btns=box.querySelectorAll('button');
 btns[0].onclick=()=>{window._backY=window.scrollY;const sc=document.querySelector('#videoscreen');sc.hidden=false;const t=document.querySelector('#vreal-'+i);if(t){t.scrollIntoView();const v=t.querySelector('video');if(v){v.currentTime=0;v.play().catch(()=>{})}}else sc.scrollTop=0};
 btns[1].onclick=()=>{window._backY=window.scrollY;const sc=document.querySelector('#aiscreen');sc.hidden=false;const t=document.querySelector('#vai-'+i);if(t){t.scrollIntoView();const v=t.querySelector('video');if(v){v.currentTime=0;v.play().catch(()=>{})}}else sc.scrollTop=0};
-btns[1].onclick=()=>{document.querySelector('#quizscreen').hidden=false;window.scrollTo(0,0)};
+btns[1].onclick=()=>{window._backY=window.scrollY;const sc=document.querySelector('#quizscreen');sc.hidden=false;const t=document.querySelector('#qz-'+i);if(t)t.scrollIntoView();else sc.scrollTop=0};
 card.appendChild(box)});
 
 });
 document.addEventListener('play',e=>{document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()})},true); /* solo uno alla volta */
 const qz=document.querySelector('#quiz');
+/* quizmanovre */
+DATA.forEach((d,i)=>{const div=document.createElement('div');div.className='vcard';div.id='qz-'+i;
+div.innerHTML='<h3>🧠 Quiz · '+d.n+'</h3><p>Qual è il comando giusto per questa manovra?</p><button class="primary">✅ '+d.cmd+'</button> <button>Stick a caso, veloce</button> <button>Solo gimbal, drone fermo</button><p class="qres"></p><button class="gold">Apri la manovra collegata</button>';
+const bs=div.querySelectorAll('button');
+bs[0].onclick=()=>div.querySelector('.qres').textContent='✅ Giusto!';
+bs[1].onclick=bs[2].onclick=()=>div.querySelector('.qres').textContent='❌ No, riprova: guarda le istruzioni della manovra.';
+bs[3].onclick=()=>{document.querySelector('#quizscreen').hidden=true;const c=document.querySelectorAll('.card')[i];if(c){c.scrollIntoView();const m=c.querySelector('.more');if(m&&!c.classList.contains('open'))m.click()}};
+qz.appendChild(div)});
 if(qz){qz.innerHTML=QUIZ.map((q,i)=>'<fieldset><legend>'+(i+1)+'. '+q[0]+'</legend>'+q[1].map((a,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'"> '+a+'</label><br>').join('')+'</fieldset>').join('');
 document.querySelector('.quizhome').onclick=()=>{document.querySelector('#quizscreen').hidden=true;window.scrollTo({top:0,behavior:'smooth'})};
 document.querySelector('.quizclose').onclick=()=>{document.querySelector('#quizscreen').hidden=true};
