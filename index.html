@@ -387,8 +387,8 @@ const real=realFor(d);
 
 let activeSim=null;
 function render(){
- const q=search.value.toLowerCase();
- const filtered=DATA.map((d,i)=>({d,i})).filter(x=>(x.d.n.toLowerCase().includes(q)||x.d.cmd.toLowerCase().includes(q)||x.d.c.toLowerCase().includes(q))&&(level.value==='Tutti'||x.d.l===level.value)&&(category.value==='Tutte'||x.d.c===category.value)&&(!onlyFav||favs.has(x.i)));
+ const q=document.getElementById('search').value.trim().toLowerCase();
+ const filtered=DATA.map((d,i)=>({d,i})).filter(x=>((x.d.n+' '+(x.d.it||'')).toLowerCase().includes(q)||x.d.cmd.toLowerCase().includes(q)||x.d.c.toLowerCase().includes(q))&&(level.value==='Tutti'||x.d.l===level.value)&&(category.value==='Tutte'||x.d.c===category.value)&&(!onlyFav||favs.has(x.i)));
  progressLevel();document.querySelector('#count').textContent=filtered.length+' movimenti mostrati · '+favs.size+' preferiti · '+done.size+' completati';
  list.innerHTML=filtered.map(({d,i})=>cardHTML(d,i)).join('')||'<section class="card">Nessuna manovra trovata.</section>';
  list.querySelectorAll('.card[data-i]').forEach(card=>bindCard(card));
@@ -652,7 +652,7 @@ class Sim{
   this.card.querySelector('.gfill').style.width=clamp((st.g+90)/90*100,0,100)+'%';
  }
 }
-[search,level,category].forEach(e=>e.addEventListener('input',render));
+['search','level','category'].forEach(id=>document.getElementById(id).addEventListener('input',render));
 document.querySelector('#favs').onclick=()=>{onlyFav=!onlyFav;document.querySelector('#favs').textContent=onlyFav?'★ Mostra tutti':'☆ Solo preferiti';render()};
 
 const QUIZ=[["In Mode 2, lo stick sinistro avanti fa…", ["Salire", "Avanzare", "Yaw a destra"], 0], ["Il Truck Left è…", ["Un orbit", "Una traslazione laterale sinistra", "Una salita"], 1], ["La parallasse nasce quando…", ["Primo piano e sfondo scorrono a velocità diverse", "Si zooma", "Si sale"], 0], ["Per fluidità conviene…", ["Modalità Sport", "Stick bruschi", "Modalità Cine e movimenti lenti"], 2], ["Shutter consigliato a 25 fps…", ["1/50", "1/1000", "1/10"], 0], ["Nel Pan Left il drone…", ["Ruota a sinistra sul posto", "Trasla a sinistra", "Scende"], 0], ["Il gimbal serve a…", ["Inclinare la camera", "Cambiare batteria", "Aumentare quota"], 0], ["Prima di volare devi…", ["Controllare area, vento e regole", "Partire subito", "Disattivare GPS"], 0], ["La regola dei terzi…", ["Soggetto sempre al centro", "Soggetto su un terzo del quadro", "Niente soggetto"], 1], ["Nell’Orbit il soggetto deve…", ["Restare inquadrato al centro", "Uscire dal quadro", "Avvicinarsi"], 0]];
