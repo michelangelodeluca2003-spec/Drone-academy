@@ -671,7 +671,7 @@ document.querySelector('#favs').onclick=()=>{onlyFav=!onlyFav;document.querySele
 
 const QUIZ=[["In Mode 2, lo stick sinistro avanti fa…", ["Salire", "Avanzare", "Yaw a destra"], 0], ["Il Truck Left è…", ["Un orbit", "Una traslazione laterale sinistra", "Una salita"], 1], ["La parallasse nasce quando…", ["Primo piano e sfondo scorrono a velocità diverse", "Si zooma", "Si sale"], 0], ["Per fluidità conviene…", ["Modalità Sport", "Stick bruschi", "Modalità Cine e movimenti lenti"], 2], ["Shutter consigliato a 25 fps…", ["1/50", "1/1000", "1/10"], 0], ["Nel Pan Left il drone…", ["Ruota a sinistra sul posto", "Trasla a sinistra", "Scende"], 0], ["Il gimbal serve a…", ["Inclinare la camera", "Cambiare batteria", "Aumentare quota"], 0], ["Prima di volare devi…", ["Controllare area, vento e regole", "Partire subito", "Disattivare GPS"], 0], ["La regola dei terzi…", ["Soggetto sempre al centro", "Soggetto su un terzo del quadro", "Niente soggetto"], 1], ["Nell’Orbit il soggetto deve…", ["Restare inquadrato al centro", "Uscire dal quadro", "Avvicinarsi"], 0]];
 
-const vl=document.querySelector('#videolist');
+window.addEventListener('load',()=>{const vl=document.querySelector('#videolist');
 if(vl){DATA.filter(d=>d.pexOk).forEach(d=>{const div=document.createElement('div');div.className='vcard';
 div.innerHTML='<h3>'+d.n+'</h3><p>'+d.pexTitle+' · '+d.pexAuthor+' · Licenza Pexels</p><video class="pex" controls playsinline loop preload="none" src="'+d.pexFile+'"></video><div class="videobtns"><button class="primary">Apri la manovra collegata</button><a class="btn" target="_blank" rel="noopener" href="'+d.pexUrl+'">Fonte Pexels</a></div>';
 div.querySelector('button').onclick=()=>{document.querySelector('#videoscreen').hidden=true;const cards=document.querySelectorAll('.card[data-i]');const idx=DATA.indexOf(d);const card=cards[idx];if(card){card.scrollIntoView();const b=card.querySelector('.more');if(b&&b.getAttribute('aria-expanded')!=='true')b.click()}};
@@ -694,6 +694,7 @@ btns[1].onclick=()=>{document.querySelector('#aiscreen').hidden=false;window.scr
 btns[2].onclick=()=>{document.querySelector('#quizscreen').hidden=false;window.scrollTo(0,0)};
 card.appendChild(box)});
 
+});
 const qz=document.querySelector('#quiz');
 if(qz){qz.innerHTML=QUIZ.map((q,i)=>'<fieldset><legend>'+(i+1)+'. '+q[0]+'</legend>'+q[1].map((a,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'"> '+a+'</label><br>').join('')+'</fieldset>').join('');
 document.querySelector('.quizclose').onclick=()=>{document.querySelector('#quizscreen').hidden=true};
