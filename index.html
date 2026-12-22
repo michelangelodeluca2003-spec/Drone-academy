@@ -562,8 +562,9 @@ class Sim{
   g.scale.setScalar(1.25);return g}
  init3D(){
   if(this.three||typeof THREE==='undefined')return;
-  const renderer=new THREE.WebGLRenderer({canvas:this.canvas,antialias:true});
-  renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));
+  const renderer=new THREE.WebGLRenderer({canvas:this.canvas,antialias:true,powerPreference:'low-power'});
+  renderer.setPixelRatio(1);
+  this.canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();setTimeout(()=>{if(this.card&&this.card.classList.contains('open'))this.start()},300)});
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   const scene=new THREE.Scene();scene.background=new THREE.Color(0x87b9d9);
   scene.fog=new THREE.Fog(0x87b9d9,55,120);
