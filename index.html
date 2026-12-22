@@ -269,7 +269,7 @@ else err.textContent='Password sbagliata'};pw.addEventListener('keydown',e=>{if(
 <button id="downloadall" class="gold" hidden>⬇ App completa offline: circa 55 MB</button>
 
 </div>
-<p id="offlinestatus" class="muted" aria-live="polite"></p>
+<p id="offlinestatus" style="background:#fff;color:#145a7a;border-radius:12px;padding:12px;font-weight:700" aria-live="polite">Preparazione app completa…</p>
 </section>
 
 <section class="card quizscreen" id="lessonscreen" hidden><div class="videobtns"><button onclick="document.getElementById('lessonscreen').hidden=true;window.scrollTo(0,window._backY||0)">← Indietro</button><button class="primary" onclick="document.getElementById('lessonscreen').hidden=true;window.scrollTo(0,0)">🏠 Home</button></div><h2 style="color:#d33;font-weight:900">📚 LEZIONI TEORICHE</h2><div id="cartellefpv" class="videobtns"><button class="primary" onclick="document.querySelectorAll('.fpvfolder').forEach(e=>e.style.display='none');document.getElementById('fold-stab').style.display='block'">📁 Volo stabilizzato</button><button class="btnvideo" onclick="document.querySelectorAll('.fpvfolder').forEach(e=>e.style.display='none');document.getElementById('fold-fpv').style.display='block'">📁 Volo FPV</button><button class="gold" onclick="document.querySelectorAll('.fpvfolder').forEach(e=>e.style.display='none');document.getElementById('fold-build').style.display='block'">📁 Costruire un FPV</button></div><div class="fpvfolder" id="fold-stab"><details open><summary><b>🎥 Volo stabilizzato: fisica e differenze</b></summary>
