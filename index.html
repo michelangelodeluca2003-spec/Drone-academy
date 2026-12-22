@@ -93,7 +93,6 @@ h1{font-size:30px}
 </div>
 <p class="muted">La rotella del gimbal, se presente, inclina la camera. Questa mappa vale per la configurazione Mode 2 standard: controlla sempre le impostazioni del tuo radiocomando.</p>
 <p>Apri una manovra: la <b>simulazione 3D con castello, alberi e drone parte automaticamente</b> e i due joystick virtuali mostrano in tempo reale i movimenti degli stick. Puoi mettere in pausa, trascinare la timeline, cambiare velocità e passare dalla vista in terza persona alla vista FPV.</p>
-<p><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=drone+controller+mode+2+sticks+explained">▶ Video: imparare i comandi Mode 2</a></p>
 </section>
 
 
@@ -192,7 +191,7 @@ function realFor(d){const AI1=["push", "pull", "panL", "panR", "up", "down", "re
 }
 
 function cardHTML(d,i){
- const yt='https://www.youtube.com/results?search_query='+encodeURIComponent('drone '+d.n+' movement tutorial');const real=realFor(d);
+const real=realFor(d);
  return `<article class="card" data-i="${i}">
  <div class="row"><div><div class="meta">${esc(d.c)} · ${esc(d.l)}</div><h2>${String(i+1).padStart(2,'0')}. ${esc(d.it)} · ${esc(d.n)}</h2></div>
  <button class="star" aria-label="Preferito">${favs.has(i)?'★':'☆'}</button></div>
@@ -240,7 +239,6 @@ function cardHTML(d,i){
    <button class="loadvideo primary">▶ Carica e guarda il video</button>
    <a class="btn" href="${d.video}" download>⬇ Scarica MP4</a>
    <button class="saveoffline">📴 Salva offline</button>
-   <a class="btn" target="_blank" rel="noopener" href="${yt}">▶ Altri esempi su YouTube</a>
   </div>
   <p class="muted videostatus" aria-live="polite"></p>
   <label class="donebox"><input type="checkbox" class="done" ${done.has(i)?'checked':''}> Ho provato e completato questa manovra</label>
