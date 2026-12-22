@@ -687,8 +687,8 @@ const qz=document.querySelector('#quiz');
 DATA.forEach((d,i)=>{const div=document.createElement('div');div.className='vcard';div.id='qz-'+i;
 div.innerHTML='<h3>🧠 Quiz · '+d.n+'</h3><p>Qual è il comando giusto per questa manovra?</p><button class="primary">✅ '+d.cmd+'</button> <button>Stick a caso, veloce</button> <button>Solo gimbal, drone fermo</button><p class="qres"></p><button class="gold">Apri la manovra collegata</button>';
 const bs=div.querySelectorAll('button');
-bs[0].onclick=()=>div.querySelector('.qres').textContent='✅ Giusto!';
-bs[1].onclick=bs[2].onclick=()=>div.querySelector('.qres').textContent='❌ No, riprova: guarda le istruzioni della manovra.';
+bs[0].onclick=()=>{bs[0].style.background='#1a9e4b';bs[0].style.color='#fff';div.querySelector('.qres').textContent='✅ Corretta!'};
+bs[1].onclick=e=>{e.target.style.background='#d33';e.target.style.color='#fff';bs[0].style.background='#1a9e4b';bs[0].style.color='#fff';div.querySelector('.qres').textContent='❌ Sbagliata. Quella corretta è in verde.'};bs[2].onclick=bs[1].onclick;
 bs[3].onclick=()=>{document.querySelector('#quizscreen').hidden=true;const c=document.querySelectorAll('.card')[i];if(c){c.scrollIntoView();const m=c.querySelector('.more');if(m&&!c.classList.contains('open'))m.click()}};
 qz.appendChild(div)});
 
