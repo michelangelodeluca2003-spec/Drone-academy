@@ -487,11 +487,11 @@ const _co=document.querySelector('#checkoffline');if(_co)_co.onclick=async()=>{
  el.textContent=n===50?'✓ Tutti i 50 video sono salvati e consultabili offline.':n+' video su 50 sono già salvati offline.';
  refreshOfflineBadges();
 };
-const _da=document.querySelector('#downloadall');setTimeout(()=>{if(navigator.onLine&&!localStorage.getItem('mikefly-tutto55')){localStorage.setItem('mikefly-tutto55','1');const b=document.querySelector('#downloadall');if(b)b.click()}},1500);if(_da)_da.onclick=async e=>{
+const _da=document.querySelector('#downloadall');setTimeout(()=>{if(navigator.onLine){const b=document.querySelector('#downloadall');if(b)b.click()}},1500);if(_da)_da.onclick=async e=>{
  const b=e.currentTarget,el=document.querySelector('#offlinestatus');b.disabled=true;
  try{
   const cache=await caches.open(VIDEO_CACHE);let n=0;
-  const all=[...new Set([...DATA.map(d=>d.video),...DATA.map(d=>realFor(d)),...DATA.map(d=>d.pexFile)])];for(const v of all){if(!(await cache.match(v)))await cache.add(v);n++;el.textContent='Salvataggio offline: '+n+'/'+all.length+'…'}
+  const all=[...new Set(DATA.map(d=>realFor(d)))];for(const v of all){if(!(await cache.match(v)))await cache.add(v);n++;el.textContent='Salvataggio offline: '+n+'/'+all.length+'…'}
   el.textContent='✓ Fatto: tutto è consultabile offline: simulazioni 3D, joystick, istruzioni, video AI e video dimostrativi.';refreshOfflineBadges();
  }catch(err){el.textContent='Download interrotto: controlla connessione e spazio libero, poi riprova. I video già salvati restano disponibili.'}
  b.disabled=false;
