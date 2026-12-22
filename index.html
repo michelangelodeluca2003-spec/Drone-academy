@@ -672,8 +672,8 @@ document.querySelectorAll('.card[data-i]').forEach((card,i)=>{const d=DATA[i];if
 const box=document.createElement('div');box.className='sectionlinks videobtns';
 box.innerHTML='<button class="gold">🎥 Apri video reale collegato</button><button class="primary">🎬 Apri video AI collegato</button><button>🧠 Quiz</button>';
 const btns=box.querySelectorAll('button');
-btns[0].onclick=()=>{const sc=document.querySelector('#videoscreen');sc.hidden=false;const t=document.querySelector('#vreal-'+i);if(t)t.scrollIntoView();else sc.scrollTop=0};
-btns[1].onclick=()=>{const sc=document.querySelector('#aiscreen');sc.hidden=false;const t=document.querySelector('#vai-'+i);if(t)t.scrollIntoView();else sc.scrollTop=0};
+btns[0].onclick=()=>{const sc=document.querySelector('#videoscreen');sc.hidden=false;const t=document.querySelector('#vreal-'+i);if(t){t.scrollIntoView();const v=t.querySelector('video');if(v){v.currentTime=0;v.play().catch(()=>{})}}else sc.scrollTop=0};
+btns[1].onclick=()=>{const sc=document.querySelector('#aiscreen');sc.hidden=false;const t=document.querySelector('#vai-'+i);if(t){t.scrollIntoView();const v=t.querySelector('video');if(v){v.currentTime=0;v.play().catch(()=>{})}}else sc.scrollTop=0};
 btns[2].onclick=()=>{document.querySelector('#quizscreen').hidden=false;window.scrollTo(0,0)};
 card.appendChild(box)});
 
