@@ -224,7 +224,7 @@ h2{color:#0b2f42}
 .card .realbox{display:none}
 
 .videoscreen .videobtns:first-child,.quizscreen .videobtns:first-of-type{position:sticky;top:0;z-index:90;background:#eef7fc;padding:10px 0}
-[hidden]{display:none!important}</style>
+[hidden]{display:none!important}canvas.sim{filter:saturate(1.45) contrast(1.12) brightness(1.05)}</style>
 </head>
 <body>
 <header><div class="header-in">
@@ -566,11 +566,11 @@ class Sim{
   renderer.setPixelRatio(1);
   this.canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();setTimeout(()=>{if(this.card&&this.card.classList.contains('open'))this.start()},300)});
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-  const scene=new THREE.Scene();scene.background=new THREE.Color(0x87b9d9);
+  const scene=new THREE.Scene();scene.background=new THREE.Color(0x5fb6e8);
   scene.fog=new THREE.Fog(0x87b9d9,55,120);
   const camera=new THREE.PerspectiveCamera(50,1.6,.1,250);
   scene.add(new THREE.HemisphereLight(0xdff2ff,0x2d5a43,.95));
-  const sun=new THREE.DirectionalLight(0xfff2d5,1.25);sun.position.set(24,34,18);sun.castShadow=true;
+  const sun=new THREE.DirectionalLight(0xfff2d5,1.55);sun.position.set(24,34,18);sun.castShadow=true;
   sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-30;sun.shadow.camera.right=30;sun.shadow.camera.top=30;sun.shadow.camera.bottom=-30;
   scene.add(sun);
   const ground=new THREE.Mesh(new THREE.CircleGeometry(30,48),this.mat(0x2d6a4f,1));
