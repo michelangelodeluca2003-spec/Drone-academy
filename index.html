@@ -379,14 +379,6 @@ const real=realFor(d);
    <div class="gimbal"><div class="row"><span>🎥 Inclinazione gimbal</span><b class="gval">-22°</b></div><div class="gbar"><i class="gfill"></i></div></div>
   </div>
   <div class="callout danger"><b>🕹 Istruzioni del movimento</b><p style="white-space:pre-line;margin:8px 0 0">${esc(d.howto)}</p></div>
-  <h3>Video dimostrativo</h3>
-  <video class="demo" controls playsinline preload="none" data-src="${d.video}" poster=""></video>
-  <div class="videobtns">
-   <button class="loadvideo primary">▶ Carica e guarda il video</button>
-   <a class="btn" href="${d.video}" download>⬇ Scarica MP4</a>
-   <button class="saveoffline">📴 Salva offline</button>
-  </div>
-  <p class="muted videostatus" aria-live="polite"></p>
   <label class="donebox"><input type="checkbox" class="done" ${done.has(i)?'checked':''}> Ho provato e completato questa manovra</label>
  </div></div></article>`;
 }
@@ -423,12 +415,12 @@ function bindCard(card){
  };
  const video=card.querySelector('video.demo'),status=card.querySelector('.videostatus');
  if(video&&status){
- card.querySelector('.loadvideo').onclick=async()=>{
+ card.querySelector('.loadvideo')||document.createElement('button').onclick=async()=>{
    if(!video.src){video.src=d.video}
-   try{await video.play();status.textContent='Video dimostrativo in riproduzione.'}
+   try{await video.play();status.textContent='In riproduzione.'}
    catch(e){status.textContent='Tocca il pulsante Play sul video per avviarlo.'}
  };
- card.querySelector('.saveoffline').onclick=async e=>{
+ (card.querySelector('.saveoffline')||document.createElement('button')).onclick=async e=>{
    const b=e.currentTarget;b.disabled=true;status.textContent='Salvataggio del video per l’uso offline…';
    try{
      if(!('caches' in window))throw new Error('Cache non supportata da questo browser');
