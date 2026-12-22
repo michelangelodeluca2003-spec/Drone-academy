@@ -184,6 +184,23 @@ input,select{border-radius:999px;padding-left:20px}
 .card .meta,.meta{color:#42566a!important}
 .detail-inner{padding:0 20px 8px}
 .simlabel,.viewlabel{color:#fff!important}
+
+/* ===== Restyling professionale v40 ===== */
+body{background:linear-gradient(180deg,#5b3df0 0%,#4330c9 340px,#f4f5fb 341px);color:#1b1b2f;padding-bottom:92px}
+header{background:transparent;color:#fff;text-align:left}
+header h1{color:#fff}header .sub{color:#ddd6ff}
+main{max-width:720px;margin:0 auto;padding:0 14px}
+.panel,.card,details,.realbox{background:#fff;color:#1b1b2f;border-radius:24px;box-shadow:0 8px 26px rgba(43,32,120,.13)}
+.card h3{color:#1b1b2f!important;font-size:19px}
+.badge{background:#efeaff;color:#4330c9;font-weight:700}
+.more,button.primary,.primary{background:#ff7a1a;color:#fff}
+button.gold,.gold{background:#ffb020;color:#3a2400}
+.bottomnav{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#fff;border-radius:24px;box-shadow:0 12px 34px rgba(20,16,60,.28);display:flex;justify-content:space-around;padding:10px 4px}
+.bottomnav button{background:none;border:0;min-height:auto;padding:6px 8px;font-size:12px;font-weight:700;color:#6b6b85;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bottomnav button span{font-size:20px}
+.hero{background:#fff;border-radius:24px;padding:20px;margin:14px 0;box-shadow:0 8px 26px rgba(43,32,120,.13);color:#1b1b2f}
+.hero h2{color:#1b1b2f;margin:0 0 6px}
+.hero p{color:#55556e}
 </style>
 </head>
 <body>
@@ -193,7 +210,7 @@ input,select{border-radius:999px;padding-left:20px}
 <div class="stats"><span class="stat">🎬 50 manovre</span><span class="stat">🧭 Mode 2</span><span class="stat">📴 Simulazioni offline</span><span class="stat" id="netstatus">🌐 Online</span></div>
 <div class="progresswrap"><div class="row"><b>Il tuo percorso</b><span id="progresstext" class="muted">0/50 completate</span></div><div class="progressbar"><i id="progressfill"></i></div></div>
 </div></header>
-<main>
+<main><section class="hero"><h2>Ciao Michelangelo 👋</h2><p>Continua il tuo percorso: 50 manovre cinematografiche, video reali, simulazione 3D e joystick Mode 2.</p><button class="primary" onclick="document.getElementById('list').scrollIntoView({behavior:'smooth'})">▶ Continua ad allenarti</button></section>
 <p class="muted" style="font-size:17px">Scegli una manovra, aprila e guarda il 3D con i joystick.</p>
 <div class="tools">
 <input id="search" type="search" placeholder="Cerca un movimento…" aria-label="Cerca un movimento">
@@ -640,4 +657,4 @@ function progressLevel(){const el=document.querySelector('#progresslevel');if(!e
 el.textContent='Manovre completate: '+n+'/50 · Livello raggiunto: '+(n>=40?'Professionale':n>=25?'Avanzato':n>=10?'Intermedio':'Principiante')+' · Preferiti: '+favs.size}
 render();progressLevel();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
-</script></body></html>
+</script><nav class="bottomnav"><button onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>🏠</span>Home</button><button onclick="document.getElementById('list').scrollIntoView({behavior:'smooth'})"><span>🎬</span>Lezioni</button><button onclick="document.getElementById('search').focus()"><span>🔎</span>Cerca</button><button onclick="document.getElementById('favs').click()"><span>⭐</span>Preferiti</button></nav></body></html>
