@@ -1,4 +1,4 @@
-const CACHE = 'drone-academy-v46';
+const CACHE = 'drone-academy-v47';
 const VIDEO_CACHE = 'drone-academy-videos-v1';
 
 const ASSETS = [
