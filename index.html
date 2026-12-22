@@ -362,11 +362,11 @@ const real=realFor(d);
     <select class="speed" aria-label="Velocità"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option></select>
     <button class="view">👁 Terza persona ⇄</button>
    </div></div>
-  ${d.pexOk?`<div class="realbox"><h3 style="margin:4px 0">🎥 Video reale Pexels · ${esc(d.pexTitle)}</h3>
-   <p class="muted">Autore: ${esc(d.pexAuthor)} · Licenza Pexels gratuita · movimento verificato visivamente · consultabile offline dopo il salvataggio.</p>
-   <video class="pex" controls playsinline loop preload="none" aria-label="Video reale Pexels ${esc(d.n)}"></video>
+  ${d.pexOk?`<div class="realbox"><h3 style="margin:4px 0">🎥 Video reale · ${esc(d.pexTitle)}</h3>
+   <p class="muted">Autore: ${esc(d.pexAuthor)} ·  · movimento verificato visivamente · consultabile offline dopo il salvataggio.</p>
+   <video class="pex" controls playsinline loop preload="none" aria-label="Video reale ${esc(d.n)}"></video>
    <div class="videobtns"><button class="loadpex primary">▶ Guarda il video reale</button>
-   <a class="btn" target="_blank" rel="noopener" href="${d.pexUrl}">Fonte Pexels</a></div></div>`
+   </div></div>`
   :`<div class="realbox"><h3 style="margin:4px 0">🎥 Video reale</h3><p><b>VIDEO DA AGGIUNGERE</b></p><p class="muted">Nessuna ripresa Pexels verificata per questa manovra: meglio nessuna che una sbagliata. Sotto trovi simulazione 3D, joystick e video AI didattico, dichiarato come tale.</p></div>`}
   <div class="realbox"><h3 style="margin:4px 0">▶ Timeline comune</h3>
    <div class="videobtns"><button class="syncall gold">▶ Play sincronizzato</button><button class="syncpause">⏸ Pausa tutto</button><button class="syncrestart">↺ Riavvia tutto</button></div>
@@ -659,7 +659,7 @@ const QUIZ=[["In Mode 2, lo stick sinistro avanti fa…", ["Salire", "Avanzare",
 
 window.addEventListener('load',()=>{const vl=document.querySelector('#videolist');
 if(vl){DATA.forEach(d=>{const div=document.createElement('div');div.className='vcard';div.id='vreal-'+DATA.indexOf(d);
-div.innerHTML='<h3>'+d.n+'</h3><p>Ripresa visivamente reale, modificata con AI per il movimento corretto</p><video class="pex" controls playsinline loop preload="none" src="'+realFor(d)+'"></video><div class="videobtns"><button class="primary">Apri la manovra collegata</button><a class="btn" target="_blank" rel="noopener" href="'+d.pexUrl+'">Fonte Pexels</a></div>';
+div.innerHTML='<h3>'+d.n+'</h3><p>Ripresa visivamente reale, modificata con AI per il movimento corretto</p><video class="pex" controls playsinline loop preload="none" src="'+realFor(d)+'"></video><div class="videobtns"><button class="primary">Apri la manovra collegata</button></div>';
 div.querySelector('button').onclick=()=>{document.querySelector('#videoscreen').hidden=true;const cards=document.querySelectorAll('.card[data-i]');const idx=DATA.indexOf(d);const card=cards[idx];if(card){card.scrollIntoView();const b=card.querySelector('.more');if(b&&b.getAttribute('aria-expanded')!=='true')b.click()}};
 vl.appendChild(div)})}
 
